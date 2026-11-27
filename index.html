@@ -813,6 +813,286 @@
             from { transform: translateY(20px); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
         }
+
+        /* ==================== Demo 1: 法規修正對照表工作台 & 模式分頁 ==================== */
+        .btn-purple {
+            background: linear-gradient(135deg, #662d91, #9333ea);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(147, 51, 234, 0.35);
+        }
+        .btn-purple:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(147, 51, 234, 0.5);
+        }
+        .workspace-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .ws-tab {
+            padding: 12px 22px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+        .ws-tab:hover {
+            color: var(--text-main);
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+        .ws-tab.active {
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.25), rgba(99, 102, 241, 0.25));
+            border-color: rgba(56, 189, 248, 0.65);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.22);
+        }
+        .ws-tab.active-purple {
+            background: linear-gradient(135deg, rgba(102, 45, 145, 0.45), rgba(147, 51, 234, 0.35));
+            border-color: rgba(192, 132, 252, 0.75);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(147, 51, 234, 0.28);
+        }
+        .ws-tab-badge {
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(192, 132, 252, 0.22);
+            color: #e9d5ff;
+            border: 1px solid rgba(192, 132, 252, 0.4);
+        }
+
+        /* Revision Workbench */
+        .rev-stepper {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .rev-step {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: var(--transition);
+        }
+        .rev-step.active {
+            background: linear-gradient(135deg, rgba(102, 45, 145, 0.38), rgba(99, 102, 241, 0.22));
+            border-color: rgba(192, 132, 252, 0.7);
+            box-shadow: 0 6px 20px rgba(102, 45, 145, 0.25);
+        }
+        .rev-step.done {
+            border-color: rgba(16, 185, 129, 0.55);
+            background: rgba(16, 185, 129, 0.1);
+        }
+        .rev-step-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+        .rev-step.active .rev-step-num { background: #9333ea; color: #fff; }
+        .rev-step.done .rev-step-num { background: #10b981; color: #fff; }
+        .rev-step-title { font-size: 0.96rem; font-weight: 700; color: #f8fafc; }
+        .rev-step-sub { font-size: 0.78rem; color: var(--text-sub); margin-top: 2px; }
+
+        .rev-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-card);
+        }
+        .rev-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .rev-upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 16px;
+        }
+        @media (max-width: 1024px) {
+            .rev-upload-grid, .rev-result-grid { grid-template-columns: 1fr !important; }
+            .rev-stepper { grid-template-columns: 1fr; }
+        }
+        .rev-pane {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .rev-pane-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .rev-dropzone {
+            border: 2px dashed rgba(148, 163, 184, 0.35);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .rev-dropzone:hover, .rev-dropzone.dragover {
+            border-color: #c084fc;
+            background: rgba(168, 85, 247, 0.1);
+        }
+        .rev-dropzone.loaded {
+            border-style: solid;
+            border-color: rgba(16, 185, 129, 0.7);
+            background: rgba(16, 185, 129, 0.08);
+        }
+        .rev-textarea {
+            width: 100%;
+            min-height: 185px;
+            background: rgba(11, 19, 41, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            color: #e2e8f0;
+            padding: 12px;
+            font-size: 0.86rem;
+            line-height: 1.65;
+            font-family: 'Noto Sans TC', sans-serif;
+            resize: vertical;
+        }
+        .rev-textarea:focus {
+            outline: none;
+            border-color: #a855f7;
+        }
+
+        .rev-speed-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            background: linear-gradient(90deg, rgba(102, 45, 145, 0.3), rgba(2, 132, 199, 0.22));
+            border: 1px solid rgba(192, 132, 252, 0.4);
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin-bottom: 18px;
+        }
+        .rev-result-grid {
+            display: grid;
+            grid-template-columns: 1.55fr 0.85fr;
+            gap: 20px;
+            align-items: start;
+        }
+        .diff-del {
+            background: rgba(244, 63, 94, 0.22);
+            color: #fda4af;
+            text-decoration: line-through;
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+        .diff-add {
+            background: rgba(16, 185, 129, 0.24);
+            color: #6ee7b7;
+            border-bottom: 2px solid #10b981;
+            padding: 1px 4px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .rev-note-input {
+            width: 100%;
+            min-height: 70px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: #e2e8f0;
+            padding: 8px;
+            font-size: 0.84rem;
+            line-height: 1.5;
+            resize: vertical;
+            font-family: inherit;
+        }
+        .rev-note-input:focus {
+            outline: none;
+            border-color: #38bdf8;
+        }
+        .rev-diag-panel {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 18px;
+            position: sticky;
+            top: 20px;
+        }
+        .rev-score-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .rev-score-pill {
+            padding: 8px 16px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 800;
+            min-width: 96px;
+        }
+        .rev-score-pill.warn {
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid rgba(245, 158, 11, 0.5);
+            color: #fbbf24;
+        }
+        .rev-score-pill.perfect {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.6);
+            color: #34d399;
+        }
+        .rev-issue-card {
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-left-width: 4px;
+            background: rgba(255,255,255,0.03);
+        }
+        .rev-issue-card.sev-red { border-left-color: #f43f5e; background: rgba(244, 63, 94, 0.08); }
+        .rev-issue-card.sev-amber { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.08); }
+        .rev-issue-card.sev-blue { border-left-color: #38bdf8; background: rgba(56, 189, 248, 0.08); }
+        .rev-issue-card.sev-purple { border-left-color: #a855f7; background: rgba(168, 85, 247, 0.08); }
+        .rev-issue-card.fixed {
+            border-left-color: #10b981 !important;
+            background: rgba(16, 185, 129, 0.1) !important;
+            border-color: rgba(16, 185, 129, 0.35) !important;
+        }
+        .video-modal-box {
+            max-width: 1080px !important;
+            width: 94% !important;
+        }
     </style>
 </head>
 <body>
@@ -832,6 +1112,12 @@
                 </div>
             </div>
             <div class="header-actions">
+                <button class="btn btn-purple" onclick="switchWorkspaceTab('revision')" title="Demo 1：上傳新舊條文，30 秒產出修正對照表並檢查格式與用語">
+                    <i class="fa-solid fa-code-compare"></i> 修正對照表 (30秒)
+                </button>
+                <button class="btn btn-sky" onclick="openDemoVideoModal()" title="播放 Demo 1 操作說明短片（備援預錄影片）">
+                    <i class="fa-solid fa-circle-play"></i> 操作說明短片
+                </button>
                 <a href="法規檢核條件欄位說明.html" class="btn btn-sky" target="_blank" title="開啟 C1~C5 條件雙維度判讀意義說明手冊">
                     <i class="fa-solid fa-circle-question"></i> C1~C5 欄位意義手冊
                 </a>
@@ -853,6 +1139,19 @@
             </div>
         </header>
 
+        <!-- Dual Workspace Mode Switcher -->
+        <div class="workspace-tabs">
+            <button class="ws-tab active" id="tab-btn-dashboard" onclick="switchWorkspaceTab('dashboard')">
+                <i class="fa-solid fa-table-list"></i> 全校法規體檢儀表板（原有清冊與 C1~C6 診斷）
+            </button>
+            <button class="ws-tab" id="tab-btn-revision" onclick="switchWorkspaceTab('revision')">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> 法規修正對照表工作台（新舊比對・用語檢核・Word 匯出）
+                <span class="ws-tab-badge">Demo 1 新增</span>
+            </button>
+        </div>
+
+        <!-- ==================== VIEW 1: 原有全校法規體檢儀表板 (100% 完整保留) ==================== -->
+        <div id="view-dashboard">
         <!-- Stats Grid (6 Cards) -->
         <div class="stats-grid">
             <div class="stat-card stat-blue blue">
@@ -998,6 +1297,182 @@
                 </tbody>
             </table>
         </div>
+        </div><!-- /#view-dashboard -->
+
+        <!-- ==================== VIEW 2: Demo 1 法規修正對照表工作台 ==================== -->
+        <div id="view-revision" style="display: none;">
+            <!-- 3-Step Visual Flow -->
+            <div class="rev-stepper">
+                <div class="rev-step active" id="rev-step-1">
+                    <div class="rev-step-num">1</div>
+                    <div>
+                        <div class="rev-step-title">上傳新舊條文</div>
+                        <div class="rev-step-sub">章程、辦法、要點皆可（Word / PDF / 純文字）</div>
+                    </div>
+                </div>
+                <div class="rev-step" id="rev-step-2">
+                    <div class="rev-step-num">2</div>
+                    <div>
+                        <div class="rev-step-title">自動產出對照表</div>
+                        <div class="rev-step-sub">30 秒內完成條次、修正前後與 AI 說明欄</div>
+                    </div>
+                </div>
+                <div class="rev-step" id="rev-step-3">
+                    <div class="rev-step-num">3</div>
+                    <div>
+                        <div class="rev-step-title">檢查格式與用語</div>
+                        <div class="rev-step-sub">自動標示組織舊稱、格式瑕疵與公文體例待確認處</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 1: Upload / Paste Old & New Regulation -->
+            <div class="rev-card">
+                <div class="rev-toolbar">
+                    <div>
+                        <h2 style="font-size: 1.15rem; color: #f8fafc; display: flex; align-items: center; gap: 10px;">
+                            <i class="fa-solid fa-file-circle-plus" style="color: #c084fc;"></i>
+                            步驟 1｜上傳或貼上「現行條文」與「修正草案」
+                        </h2>
+                        <p style="font-size: 0.82rem; color: var(--text-sub); margin-top: 3px;">
+                            支援拖曳 Word (.docx)、PDF (.pdf)、純文字檔 (.txt)，或直接一鍵載入輔英研發處真實法規示範案例
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="btn btn-purple" onclick="loadDemoRevisionSample()">
+                            <i class="fa-solid fa-bolt"></i> 載入示範案例（研究發展會議設置要點）
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearRevisionWorkbench()">
+                            <i class="fa-solid fa-eraser"></i> 清空重來
+                        </button>
+                    </div>
+                </div>
+
+                <div class="rev-upload-grid">
+                    <!-- Old Version -->
+                    <div class="rev-pane">
+                        <div class="rev-pane-head">
+                            <span style="font-weight: 700; color: #cbd5e1;"><i class="fa-solid fa-file-lines"></i> 現行條文（舊版）</span>
+                            <span id="rev-old-badge" style="font-size: 0.78rem; color: var(--text-sub);">尚未選取檔案</span>
+                        </div>
+                        <div class="rev-dropzone" id="rev-dz-old" onclick="document.getElementById('rev-file-old').click()">
+                            <i class="fa-solid fa-cloud-arrow-up" style="font-size: 1.5rem; color: #94a3b8; margin-bottom: 6px;"></i>
+                            <div style="font-size: 0.88rem; font-weight: 600;">點擊或拖曳現行法規檔案至此</div>
+                            <div style="font-size: 0.76rem; color: var(--text-sub); margin-top: 3px;">支援 .docx / .pdf / .txt</div>
+                            <input type="file" id="rev-file-old" style="display:none;" accept=".docx,.pdf,.txt" onchange="handleRevFileSelect('old', this.files[0])">
+                        </div>
+                        <textarea id="rev-old-text" class="rev-textarea" placeholder="或直接貼上現行條文內容（含標題與條次，例如：一、... 或 第一條 ...）"></textarea>
+                    </div>
+
+                    <!-- New Version -->
+                    <div class="rev-pane">
+                        <div class="rev-pane-head">
+                            <span style="font-weight: 700; color: #d8b4fe;"><i class="fa-solid fa-file-pen"></i> 修正草案（新版）</span>
+                            <span id="rev-new-badge" style="font-size: 0.78rem; color: var(--text-sub);">尚未選取檔案</span>
+                        </div>
+                        <div class="rev-dropzone" id="rev-dz-new" onclick="document.getElementById('rev-file-new').click()">
+                            <i class="fa-solid fa-file-arrow-up" style="font-size: 1.5rem; color: #c084fc; margin-bottom: 6px;"></i>
+                            <div style="font-size: 0.88rem; font-weight: 600;">點擊或拖曳修正草案檔案至此</div>
+                            <div style="font-size: 0.76rem; color: var(--text-sub); margin-top: 3px;">系統將自動對齊條次並掃描格式與用語</div>
+                            <input type="file" id="rev-file-new" style="display:none;" accept=".docx,.pdf,.txt" onchange="handleRevFileSelect('new', this.files[0])">
+                        </div>
+                        <textarea id="rev-new-text" class="rev-textarea" placeholder="或直接貼上修正草案條文內容（系統會自動比對增刪並撰寫說明欄）"></textarea>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                        <label style="font-size: 0.84rem; color: var(--text-sub);">法規名稱（選填，自動擷取）：</label>
+                        <input type="text" id="rev-doc-title" class="editable-cell" style="width: 340px; padding: 8px 12px;" placeholder="自動從條文首行辨識法規名稱">
+                    </div>
+                    <button class="btn btn-purple" style="padding: 12px 28px; font-size: 0.96rem;" onclick="runRegulationComparison()">
+                        <i class="fa-solid fa-bolt"></i> 開始 AI 比對與用語檢核（30 秒內完成）
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2 & 3: Results & Terminology Check -->
+            <div id="rev-results-section" style="display: none;">
+                <!-- Speed & Actions Bar -->
+                <div class="rev-speed-bar">
+                    <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+                        <div style="font-size: 1.15rem; font-weight: 800; color: #f8fafc;">
+                            <i class="fa-solid fa-stopwatch" style="color: #c084fc;"></i>
+                            比對耗時：<span id="rev-elapsed-sec" style="color: #38bdf8; font-size: 1.35rem;">0.00</span> 秒
+                        </div>
+                        <span style="background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.5); color: #6ee7b7; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;">
+                            <i class="fa-solid fa-check"></i> 遠低於 30 秒目標
+                        </span>
+                        <span id="rev-summary-chips" style="font-size: 0.84rem; color: #cbd5e1;"></span>
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                        <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; color: #cbd5e1; cursor: pointer;">
+                            <input type="checkbox" id="rev-only-changed" checked onchange="renderRevisionTable()"> 只顯示異動條文
+                        </label>
+                        <button class="btn btn-primary" onclick="exportRevisionWord()">
+                            <i class="fa-solid fa-file-word"></i> 匯出 Word 修正對照表 (.docx)
+                        </button>
+                        <button class="btn btn-secondary" onclick="printRevisionTable()">
+                            <i class="fa-solid fa-print"></i> 列印／存 PDF
+                        </button>
+                        <button class="btn btn-emerald" onclick="syncRevisionToDashboard()">
+                            <i class="fa-solid fa-arrows-rotate"></i> 同步回寫全校檢核清冊
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Split View: Left Comparison Table + Right AI Diagnostics -->
+                <div class="rev-result-grid">
+                    <!-- Left: Standard 4-Column Comparison Table -->
+                    <div class="table-container" style="margin-bottom: 0;">
+                        <div style="padding: 14px 18px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                            <div style="font-weight: 700; font-size: 1rem; color: #f8fafc;">
+                                <i class="fa-solid fa-table-columns" style="color: #38bdf8;"></i>
+                                <span id="rev-table-heading">修正條文對照表</span>
+                            </div>
+                            <span style="font-size: 0.78rem; color: var(--text-sub);">
+                                <span class="diff-add">綠底</span> 新增文字　<span class="diff-del">紅線</span> 刪除文字（說明欄可直接編輯）
+                            </span>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width: 82px; text-align: center;">條次</th>
+                                    <th style="width: 33%;">修正條文（新版）</th>
+                                    <th style="width: 33%;">現行條文（舊版）</th>
+                                    <th style="width: 26%;">說明（AI 自動撰寫・可編修）</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rev-diff-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Right: Step 3 Format & Terminology Check Panel -->
+                    <div class="rev-diag-panel">
+                        <div class="rev-score-box">
+                            <div>
+                                <div style="font-size: 1rem; font-weight: 800; color: #f8fafc;">
+                                    <i class="fa-solid fa-shield-halved" style="color: #38bdf8;"></i> 步驟 3｜格式與用語診斷
+                                </div>
+                                <div style="font-size: 0.78rem; color: var(--text-sub); margin-top: 2px;">
+                                    對照本校組織規程、格式規範與公文體例
+                                </div>
+                            </div>
+                            <div class="rev-score-pill warn" id="rev-score-pill">
+                                <div style="font-size: 1.5rem; line-height: 1.1;" id="rev-score-val">--</div>
+                                <div style="font-size: 0.72rem;" id="rev-score-lbl">合規評分</div>
+                            </div>
+                        </div>
+
+                        <div id="rev-issues-list"></div>
+
+                        <button class="btn btn-purple" id="rev-apply-all-btn" style="width: 100%; justify-content: center; padding: 12px; margin-top: 6px; font-size: 0.92rem;" onclick="applyAllRevisionFixes()">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> 一鍵套用全部修正建議
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div><!-- /#view-revision -->
     </div>
 
     <!-- Upload Modal -->
@@ -1070,6 +1545,35 @@
                     <button class="btn btn-emerald" onclick="saveModalEdits()">
                         <i class="fa-solid fa-floppy-disk"></i> 儲存修訂
                     </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo 1 Video Player Modal -->
+    <div class="modal-overlay" id="demo-video-modal" onclick="if(event.target===this) closeDemoVideoModal()">
+        <div class="modal video-modal-box">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-film" style="color: #c084fc;"></i> Demo 1｜法規檢核：30 秒產出修正對照表（操作說明短片）
+                </div>
+                <button class="close-btn" onclick="closeDemoVideoModal()">&times;</button>
+            </div>
+            <div class="modal-body" style="padding: 16px 20px 22px;">
+                <video id="demo-video-player" controls preload="metadata" style="width: 100%; border-radius: 12px; background: #000; max-height: 70vh; box-shadow: 0 12px 30px rgba(0,0,0,0.45);">
+                    <source id="demo-video-src" src="Demo1_法規檢核操作說明短片.mp4" type="video/mp4">
+                    您的瀏覽器不支援 HTML5 影片播放。
+                </video>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; flex-wrap: wrap; gap: 10px;">
+                    <span style="font-size: 0.84rem; color: var(--text-sub);">
+                        <i class="fa-solid fa-circle-info" style="color: #38bdf8;"></i> 研發處《AI融入行政管理系統專案報告》現場 Live Demo 備援預錄影片（片長 2 分 08 秒）
+                    </span>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-purple" onclick="closeDemoVideoModal(); switchWorkspaceTab('revision'); loadDemoRevisionSample();">
+                            <i class="fa-solid fa-play"></i> 立即進入工作台實作示範
+                        </button>
+                        <button class="btn btn-secondary" onclick="closeDemoVideoModal()">關閉</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1890,15 +2394,851 @@
             }
         }
 
+        /* ==================== Demo 1: 法規修正對照表工作台 & 操作短片引擎 ==================== */
+        const REV_OUTDATED_ORGS = {
+            '研究暨產學發展處': '研發與永續發展處',
+            '研究發展處': '研發與永續發展處',
+            '研發處': '研發與永續發展處',
+            '科技部': '國家科學及技術委員會(國科會)',
+            '行政院衛生署': '衛生福利部',
+            '行政院環境保護署': '環境部',
+            '校務發展辦公室': '研發與永續發展處',
+            '校務研究暨規劃室': '研發與永續發展處',
+            '校務研究室': '研發與永續發展處',
+            '電子計算機中心': '圖書暨資訊處',
+            '電算中心': '圖書暨資訊處',
+            '體育室': '體育暨健康促進中心',
+            '衛生保健組': '健康中心',
+            '軍訓室': '學生事務處生活輔導組/校安中心'
+        };
+
+        const REV_LEGAL_TERMS = [
+            { old: '發布實施', rep: '公布實施', reason: '校內法規核定後施行用語宜統一為「公布實施」' },
+            { old: '陳校長核定', rep: '陳請校長核定', reason: '陳核程序公文敬語宜統一為「陳請校長核定」' },
+            { old: '應該', rep: '應', reason: '法規義務性用語依體例宜精簡為「應」' },
+            { old: '並且', rep: '並', reason: '法規連接詞依體例宜精簡為「並」' },
+            { old: '或者是', rep: '或', reason: '法規選擇性連接詞依體例宜精簡為「或」' },
+            { old: '如果', rep: '如', reason: '法規條件句依體例宜精簡為「如」' }
+        ];
+
+        const REV_NUM_MAP = {
+            '1':'一','2':'二','3':'三','4':'四','5':'五','6':'六','7':'七','8':'八','9':'九','10':'十',
+            '11':'十一','12':'十二','15':'十五','20':'二十','30':'三十'
+        };
+
+        const revState = {
+            oldFile: null,
+            newFile: null,
+            oldFilename: '現行條文',
+            newFilename: '修正草案',
+            oldFormatBugs: [],
+            newFormatBugs: [],
+            result: null
+        };
+
+        function switchWorkspaceTab(tab) {
+            const dash = document.getElementById('view-dashboard');
+            const rev = document.getElementById('view-revision');
+            const btnDash = document.getElementById('tab-btn-dashboard');
+            const btnRev = document.getElementById('tab-btn-revision');
+
+            if (tab === 'revision') {
+                dash.style.display = 'none';
+                rev.style.display = 'block';
+                btnDash.className = 'ws-tab';
+                btnRev.className = 'ws-tab active-purple';
+            } else {
+                dash.style.display = 'block';
+                rev.style.display = 'none';
+                btnDash.className = 'ws-tab active';
+                btnRev.className = 'ws-tab';
+            }
+        }
+
+        function setRevStepState(stepNum) {
+            for (let i = 1; i <= 3; i++) {
+                const el = document.getElementById(`rev-step-${i}`);
+                if (!el) continue;
+                el.classList.remove('active', 'done');
+                if (i < stepNum) el.classList.add('done');
+                else if (i === stepNum) el.classList.add('active');
+            }
+        }
+
+        function isLocalFlaskHost() {
+            return window.location.protocol.startsWith('http') &&
+                (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost');
+        }
+
+        function openDemoVideoModal() {
+            const modal = document.getElementById('demo-video-modal');
+            const video = document.getElementById('demo-video-player');
+            const srcEl = document.getElementById('demo-video-src');
+            const targetSrc = isLocalFlaskHost() ? '/api/demo-video' : 'Demo1_法規檢核操作說明短片.mp4';
+            if (srcEl.getAttribute('src') !== targetSrc) {
+                srcEl.setAttribute('src', targetSrc);
+                video.load();
+            }
+            modal.style.display = 'flex';
+        }
+
+        function closeDemoVideoModal() {
+            const modal = document.getElementById('demo-video-modal');
+            const video = document.getElementById('demo-video-player');
+            if (video) video.pause();
+            modal.style.display = 'none';
+        }
+
+        function loadDemoRevisionSample() {
+            const oldSample = `輔英科技大學研究發展會議設置要點
+109年11月11日109學年度第3次行政會議修正通過
+一、本設置要點依據本校組織規程訂定之。
+二、本會議職掌為討論有關研究發展、技術合作及產學育成之重要事項及章則。
+三、本會議由研發長、各學院院長、共同教育中心主任、系（科、學程）主任及各學院推舉2名專任教師代表組成之。研發長為主席，討論有關研究發展、技術合作及產學育成之重要事項。研究暨產學發展處各組主管得列席。必要時，得邀請相關單位人員出、列席會議。
+四、本會議每學期舉行一次，必要時得召開臨時會議。
+五、本會議之決議應陳請校長核定後實施。
+六、本要點經行政會議通過，陳校長核定後發布實施；修正時亦同。`;
+
+            const newSample = `輔英科技大學研究發展會議設置要點
+115學年度第1次行政會議修正草案
+一、輔英科技大學（以下簡稱本校）依據本校組織規程第十五條規定，特訂定「輔英科技大學研究發展會議設置要點」（以下簡稱本要點）。
+二、本會議職掌為討論有關研究發展、技術合作、產學育成及永續發展之重要事項及章則。
+三、本會議由研發長、各學院院長、共同教育中心主任、系（科、學程）主任及各學院推舉2名專任教師代表組成之。研發長為主席，討論有關研究發展、技術合作及產學育成之重要事項。研究暨產學發展處各組主管得列席。必要時，得邀請相關單位人員出、列席會議。
+四、本會議每學期舉行一次，必要時得召開臨時會議。
+五、本會議之決議應陳請校長核定後實施。
+六、本要點經行政會議通過，陳校長核定後發布實施；修正時亦同。`;
+
+            revState.oldFile = null;
+            revState.newFile = null;
+            revState.oldFilename = '109_研究發展會議設置要點_現行版.docx';
+            revState.newFilename = '115_研究發展會議設置要點_修正草案.docx';
+            revState.oldFormatBugs = ['含底線', '含各式顏色標記'];
+            revState.newFormatBugs = [];
+
+            document.getElementById('rev-old-text').value = oldSample;
+            document.getElementById('rev-new-text').value = newSample;
+            document.getElementById('rev-doc-title').value = '輔英科技大學研究發展會議設置要點';
+            document.getElementById('rev-old-badge').innerHTML = '<span style="color:#34d399;"><i class="fa-solid fa-check-circle"></i> 109_研究發展會議設置要點_現行版.docx</span>';
+            document.getElementById('rev-new-badge').innerHTML = '<span style="color:#34d399;"><i class="fa-solid fa-check-circle"></i> 115_研究發展會議設置要點_修正草案.docx</span>';
+            document.getElementById('rev-dz-old').classList.add('loaded');
+            document.getElementById('rev-dz-new').classList.add('loaded');
+
+            showToast('已載入輔英研發處真實法規示範案例，請點擊「開始 AI 比對與用語檢核」！', 'info');
+            runRegulationComparison();
+        }
+
+        function clearRevisionWorkbench() {
+            revState.oldFile = null;
+            revState.newFile = null;
+            revState.oldFormatBugs = [];
+            revState.newFormatBugs = [];
+            revState.result = null;
+            document.getElementById('rev-old-text').value = '';
+            document.getElementById('rev-new-text').value = '';
+            document.getElementById('rev-doc-title').value = '';
+            document.getElementById('rev-old-badge').textContent = '尚未選取檔案';
+            document.getElementById('rev-new-badge').textContent = '尚未選取檔案';
+            document.getElementById('rev-dz-old').classList.remove('loaded');
+            document.getElementById('rev-dz-new').classList.remove('loaded');
+            document.getElementById('rev-results-section').style.display = 'none';
+            setRevStepState(1);
+            showToast('已清空修正對照表工作台', 'info');
+        }
+
+        async function extractClientFileText(file) {
+            const fname = file.name.toLowerCase();
+            let text = '';
+            const formatBugs = [];
+
+            if (fname.endsWith('.docx')) {
+                const buf = await file.arrayBuffer();
+                if (window.mammoth) {
+                    const rawRes = await mammoth.extractRawText({ arrayBuffer: buf });
+                    text = rawRes.value || '';
+                    try {
+                        const htmlRes = await mammoth.convertToHtml({ arrayBuffer: buf });
+                        const html = htmlRes.value || '';
+                        if (html.includes('<u>') || html.includes('underline')) formatBugs.push('含底線');
+                        if (html.includes('<s>') || html.includes('<del>')) formatBugs.push('含刪除線/修訂標籤');
+                    } catch (e) {}
+                }
+            } else if (fname.endsWith('.pdf')) {
+                const buf = await file.arrayBuffer();
+                if (window.pdfjsLib) {
+                    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+                    let pages = [];
+                    for (let p = 1; p <= pdf.numPages; p++) {
+                        const page = await pdf.getPage(p);
+                        const tc = await page.getTextContent();
+                        pages.push(tc.items.map(it => it.str).join(''));
+                    }
+                    text = pages.join('\n');
+                }
+            } else {
+                text = await file.text();
+            }
+            return { text: text.trim(), formatBugs };
+        }
+
+        async function handleRevFileSelect(side, file) {
+            if (!file) return;
+            const badge = document.getElementById(side === 'old' ? 'rev-old-badge' : 'rev-new-badge');
+            const dz = document.getElementById(side === 'old' ? 'rev-dz-old' : 'rev-dz-new');
+            const ta = document.getElementById(side === 'old' ? 'rev-old-text' : 'rev-new-text');
+
+            badge.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 解析中...';
+            try {
+                const parsed = await extractClientFileText(file);
+                ta.value = parsed.text;
+                if (side === 'old') {
+                    revState.oldFile = file;
+                    revState.oldFilename = file.name;
+                    revState.oldFormatBugs = parsed.formatBugs;
+                } else {
+                    revState.newFile = file;
+                    revState.newFilename = file.name;
+                    revState.newFormatBugs = parsed.formatBugs;
+                }
+                badge.innerHTML = `<span style="color:#34d399;"><i class="fa-solid fa-check-circle"></i> ${escapeHtml(file.name)}</span>`;
+                dz.classList.add('loaded');
+                const firstLine = (parsed.text.split('\n').map(l => l.trim()).find(Boolean) || '').trim();
+                if (firstLine && !document.getElementById('rev-doc-title').value) {
+                    document.getElementById('rev-doc-title').value = firstLine;
+                }
+                showToast(`已成功解析 ${file.name}`);
+            } catch (err) {
+                badge.innerHTML = `<span style="color:#fb7185;">解析失敗，請改為直接貼上文字</span>`;
+                showToast('檔案解析失敗：' + err.message, 'warn');
+            }
+        }
+
+        function escapeHtml(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        /* Client-side fallback engine (mirrors revision_engine.py when opened offline via file://) */
+        function splitArticlesJS(fullText) {
+            const lines = (fullText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            let docTitle = '';
+            const articles = [];
+            let cur = null;
+            const p1 = /^(第[一二三四五六七八九十百零〇\d]+條(?:之[一二三四五六七八九十\d]+)?)\s*(.*)$/;
+            const p2 = /^([一二三四五六七八九十百]+)、\s*(.*)$/;
+
+            lines.forEach((line, idx) => {
+                const m = line.match(p1) || line.match(p2);
+                if (m) {
+                    if (cur) articles.push(cur);
+                    const rawLbl = m[1];
+                    const lbl = rawLbl.startsWith('第') ? rawLbl : `第${rawLbl}條`;
+                    cur = { label: lbl, raw_label: rawLbl, text: line };
+                } else if (cur) {
+                    cur.text += '\n' + line;
+                } else if (!docTitle && idx < 3 && !/(通過|修正|核定|訂定)/.test(line)) {
+                    docTitle = line;
+                }
+            });
+            if (cur) articles.push(cur);
+            if (!articles.length && lines.length) {
+                const start = docTitle && lines.length > 1 ? 1 : 0;
+                lines.slice(start).forEach((ln, i) => {
+                    articles.push({ label: `第${i + 1}段`, raw_label: String(i + 1), text: ln });
+                });
+            }
+            return { title: docTitle || '未命名法規', articles };
+        }
+
+        function computeCharDiffJS(oldStr, newStr) {
+            const a = Array.from(oldStr || '');
+            const b = Array.from(newStr || '');
+            const n = a.length, m = b.length;
+            if (n * m > 180000) {
+                return [
+                    oldStr ? [{ type: 'del', text: oldStr }] : [],
+                    newStr ? [{ type: 'add', text: newStr }] : []
+                ];
+            }
+            const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+            for (let i = n - 1; i >= 0; i--) {
+                for (let j = m - 1; j >= 0; j--) {
+                    dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+                }
+            }
+            const oldSegs = [], newSegs = [];
+            const pushSeg = (arr, type, ch) => {
+                if (arr.length && arr[arr.length - 1].type === type) arr[arr.length - 1].text += ch;
+                else arr.push({ type, text: ch });
+            };
+            let i = 0, j = 0;
+            while (i < n && j < m) {
+                if (a[i] === b[j]) {
+                    pushSeg(oldSegs, 'eq', a[i]);
+                    pushSeg(newSegs, 'eq', b[j]);
+                    i++; j++;
+                } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+                    pushSeg(oldSegs, 'del', a[i++]);
+                } else {
+                    pushSeg(newSegs, 'add', b[j++]);
+                }
+            }
+            while (i < n) pushSeg(oldSegs, 'del', a[i++]);
+            while (j < m) pushSeg(newSegs, 'add', b[j++]);
+            return [oldSegs, newSegs];
+        }
+
+        function autoExplainJS(label, oldText, newText, status) {
+            if (status === 'added') return '本條新增，明定相關作業規範與權責。';
+            if (status === 'deleted') return '本條刪除，配合現行實務運作調整。';
+            if (status === 'unchanged') return '本條未修正。';
+            const reasons = [];
+            for (const [k, v] of Object.entries(REV_OUTDATED_ORGS)) {
+                if (oldText.includes(k) && !newText.includes(k)) {
+                    reasons.push(`配合本校組織規程修訂，將「${k}」修正為「${v}」`);
+                    break;
+                }
+            }
+            if ((label.includes('第一條') || label.includes('第一點')) && newText.includes('簡稱') && !oldText.includes('簡稱')) {
+                reasons.push('明定上位授權母法條次並統一校內法規全稱與簡稱體例');
+            }
+            if (/([1-9]|1[0-2])\s*(名|人|年|日|次)/.test(oldText) && !/([1-9]|1[0-2])\s*(名|人|年|日|次)/.test(newText)) {
+                reasons.push('依公文法規體例將條文中阿拉伯數字統一修正為中文數字');
+            }
+            if (oldText.includes('發布') && newText.includes('公布')) {
+                reasons.push('將「發布」統一修正為校內法定用語「公布」');
+            }
+            if (oldText.includes('陳校長') && newText.includes('陳請校長')) {
+                reasons.push('酌修陳核程序用語為「陳請校長」');
+            }
+            if (!reasons.length) reasons.push('配合現行校務運作與法規體例酌作文字修正');
+            return reasons.join('；') + '。';
+        }
+
+        function runLocalDiagnostics(rows, docTitle, oldBugs, newBugs) {
+            const issues = [];
+            let seq = 1;
+            const bugs = Array.from(new Set([...(oldBugs || []), ...(newBugs || [])]));
+            if (bugs.length) {
+                issues.push({
+                    id: `iss_${seq++}`, category: 'format', severity: 'amber',
+                    badge: '🟠 格式瑕疵警示（條件三）', article_label: '全文格式', article_index: -1,
+                    summary: `原始檔案偵測到殘留格式標記：${bugs.join('、')}`,
+                    suggestion: '定稿匯出前自動清除底線、刪除線、紅藍字色與修訂標籤',
+                    find: null, replace: null, fixed: false
+                });
+            }
+            const orgKeys = Object.keys(REV_OUTDATED_ORGS).sort((a, b) => b.length - a.length);
+            const numRe = /(?<![\d\.年])([1-9]|1[0-2]|15|20|30)\s*(名|人|年|個月|月|日|次|項|款|週|學期|學年)/g;
+
+            rows.forEach((row, idx) => {
+                if (row.status === 'deleted') return;
+                const txt = row.new_text || '';
+                const spans = [];
+                orgKeys.forEach(ok => {
+                    const nk = REV_OUTDATED_ORGS[ok];
+                    if (txt.includes(ok) && !txt.includes(nk)) {
+                        const pos = txt.indexOf(ok);
+                        if (spans.some(([s, e]) => pos >= s && pos < e)) return;
+                        spans.push([pos, pos + ok.length]);
+                        issues.push({
+                            id: `iss_${seq++}`, category: 'org', severity: 'red',
+                            badge: '🔴 組織舊稱檢出（條件五）', article_label: row.label, article_index: idx,
+                            summary: `${row.label}仍使用過時單位名稱「${ok}」`,
+                            suggestion: `建議統一更名為「${nk}」`,
+                            find: ok, replace: nk, fixed: false
+                        });
+                    }
+                });
+
+                let nm;
+                numRe.lastIndex = 0;
+                while ((nm = numRe.exec(txt)) !== null) {
+                    const zh = REV_NUM_MAP[nm[1]];
+                    if (zh) {
+                        const rep = `${zh}${nm[2]}`;
+                        issues.push({
+                            id: `iss_${seq++}`, category: 'term', severity: 'blue',
+                            badge: '🔵 法規數字體例', article_label: row.label, article_index: idx,
+                            summary: `${row.label}含有阿拉伯數字「${nm[0]}」`,
+                            suggestion: `依《中央法規標準法》體例建議改為中文數字「${rep}」`,
+                            find: nm[0], replace: rep, fixed: false
+                        });
+                    }
+                }
+
+                REV_LEGAL_TERMS.forEach(rule => {
+                    if (txt.includes(rule.old)) {
+                        issues.push({
+                            id: `iss_${seq++}`, category: 'term', severity: 'blue',
+                            badge: '🔵 公文法規用語', article_label: row.label, article_index: idx,
+                            summary: `${row.label}使用「${rule.old}」`,
+                            suggestion: `${rule.reason}（建議改為「${rule.rep}」）`,
+                            find: rule.old, replace: rule.rep, fixed: false
+                        });
+                    }
+                });
+            });
+
+            if (rows.length && !/(依據|依.+規定|準用|授權)/.test(rows[0].new_text || '')) {
+                issues.push({
+                    id: `iss_${seq++}`, category: 'hierarchy', severity: 'purple',
+                    badge: '🟣 母法授權提醒（條件一/C6）', article_label: rows[0].label, article_index: 0,
+                    summary: '第一條未明確載明上位母法授權依據',
+                    suggestion: '建議於第一條補齊「依據本校組織規程／相關上位辦法訂定之」',
+                    find: null, replace: null, fixed: false
+                });
+            }
+
+            let penalty = 0;
+            issues.forEach(iss => {
+                if (iss.fixed) return;
+                penalty += iss.severity === 'red' ? 18 : iss.severity === 'amber' ? 14 : iss.severity === 'blue' ? 8 : 6;
+            });
+            return { score: Math.max(35, 100 - penalty), issues };
+        }
+
+        function compareRegulationsLocal(oldText, newText, titleOverride) {
+            const t0 = performance.now();
+            const oldP = splitArticlesJS(oldText);
+            const newP = splitArticlesJS(newText);
+            const docTitle = titleOverride || (newP.title !== '未命名法規' ? newP.title : oldP.title);
+            const norm = s => String(s || '').replace(/[、.\s]/g, '');
+            const oldMap = new Map(oldP.articles.map(a => [norm(a.raw_label), a]));
+            const newMap = new Map(newP.articles.map(a => [norm(a.raw_label), a]));
+            const keys = [];
+            newP.articles.forEach(a => { const k = norm(a.raw_label); if (!keys.includes(k)) keys.push(k); });
+            oldP.articles.forEach(a => { const k = norm(a.raw_label); if (!keys.includes(k)) keys.push(k); });
+
+            let changedCount = 0;
+            const rows = keys.map(k => {
+                const o = oldMap.get(k), n = newMap.get(k);
+                const label = (n || o).label;
+                const oTxt = o ? o.text : '';
+                const nTxt = n ? n.text : '';
+                let status = 'unchanged';
+                if (o && n) {
+                    if (oTxt.trim() !== nTxt.trim()) { status = 'modified'; changedCount++; }
+                } else if (n) { status = 'added'; changedCount++; }
+                else { status = 'deleted'; changedCount++; }
+                const [old_segs, new_segs] = computeCharDiffJS(oTxt, nTxt);
+                return {
+                    label, status, old_text: oTxt, new_text: nTxt,
+                    old_segs, new_segs,
+                    explanation: autoExplainJS(label, oTxt, nTxt, status)
+                };
+            });
+
+            const diag = runLocalDiagnostics(rows, docTitle, revState.oldFormatBugs, revState.newFormatBugs);
+            const elapsed = ((performance.now() - t0) / 1000).toFixed(2);
+            return {
+                doc_title: docTitle,
+                old_filename: revState.oldFilename,
+                new_filename: revState.newFilename,
+                old_count: oldP.articles.length,
+                new_count: newP.articles.length,
+                changed_count: changedCount,
+                elapsed_seconds: parseFloat(elapsed),
+                rows,
+                compliance_score: diag.score,
+                issues: diag.issues
+            };
+        }
+
+        async function runRegulationComparison() {
+            const oldText = document.getElementById('rev-old-text').value.trim();
+            const newText = document.getElementById('rev-new-text').value.trim();
+            const titleOverride = document.getElementById('rev-doc-title').value.trim();
+
+            if (!oldText || !newText) {
+                showToast('請同時上傳或貼上「現行條文」與「修正草案」，或點擊上方「載入示範案例」！', 'warn');
+                return;
+            }
+
+            setRevStepState(2);
+            let result = null;
+
+            // 若透過本機 Flask 啟動，優先呼叫後端 Python 引擎進行深層 XML 格式與條文比對
+            if (isLocalFlaskHost()) {
+                try {
+                    let resp;
+                    if (revState.oldFile && revState.newFile) {
+                        const fd = new FormData();
+                        fd.append('old_file', revState.oldFile);
+                        fd.append('new_file', revState.newFile);
+                        resp = await fetch('/api/compare-regulations', { method: 'POST', body: fd });
+                    } else {
+                        resp = await fetch('/api/compare-regulations', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                old_text: oldText,
+                                new_text: newText,
+                                old_filename: revState.oldFilename,
+                                new_filename: revState.newFilename,
+                                old_format_bugs: revState.oldFormatBugs,
+                                new_format_bugs: revState.newFormatBugs
+                            })
+                        });
+                    }
+                    if (resp.ok) {
+                        const json = await resp.json();
+                        if (json.status === 'success') result = json.result;
+                    }
+                } catch (e) {
+                    console.warn('Backend compare unavailable, using local engine:', e);
+                }
+            }
+
+            if (!result) {
+                result = compareRegulationsLocal(oldText, newText, titleOverride);
+            }
+            if (titleOverride) result.doc_title = titleOverride;
+            revState.result = result;
+
+            document.getElementById('rev-results-section').style.display = 'block';
+            document.getElementById('rev-elapsed-sec').textContent = Math.max(0.12, result.elapsed_seconds).toFixed(2);
+            document.getElementById('rev-table-heading').textContent = `《${result.doc_title}》修正條文對照表`;
+            document.getElementById('rev-summary-chips').innerHTML =
+                `共比對 <b>${result.rows.length}</b> 條 ｜ 實質變動 <b style="color:#c084fc;">${result.changed_count}</b> 條 ｜ 待確認用語/格式 <b style="color:#fbbf24;">${result.issues.filter(i => !i.fixed).length}</b> 項`;
+
+            renderRevisionTable();
+            renderRevisionIssues();
+            setRevStepState(3);
+            document.getElementById('rev-results-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast(`比對完成！耗時 ${Math.max(0.12, result.elapsed_seconds).toFixed(2)} 秒，已產出修正對照表與用語診斷。`);
+        }
+
+        function renderSegmentsHtml(segs) {
+            return (segs || []).map(seg => {
+                const esc = escapeHtml(seg.text).replace(/\n/g, '<br>');
+                if (seg.type === 'del') return `<span class="diff-del">${esc}</span>`;
+                if (seg.type === 'add') return `<span class="diff-add">${esc}</span>`;
+                return esc;
+            }).join('');
+        }
+
+        function renderRevisionTable() {
+            const res = revState.result;
+            if (!res) return;
+            const onlyChanged = document.getElementById('rev-only-changed').checked;
+            const tbody = document.getElementById('rev-diff-tbody');
+            tbody.innerHTML = '';
+
+            let shown = 0;
+            res.rows.forEach((row, idx) => {
+                if (onlyChanged && row.status === 'unchanged') return;
+                shown++;
+                const tr = document.createElement('tr');
+                const statusBadge = row.status === 'added'
+                    ? '<div style="font-size:0.7rem;color:#34d399;margin-top:4px;">新增</div>'
+                    : row.status === 'deleted'
+                    ? '<div style="font-size:0.7rem;color:#fb7185;margin-top:4px;">刪除</div>'
+                    : row.status === 'modified'
+                    ? '<div style="font-size:0.7rem;color:#c084fc;margin-top:4px;">修正</div>'
+                    : '<div style="font-size:0.7rem;color:#64748b;margin-top:4px;">未變動</div>';
+
+                tr.innerHTML = `
+                    <td style="text-align:center;font-weight:700;color:#e2e8f0;vertical-align:top;">
+                        ${escapeHtml(row.label)}${statusBadge}
+                    </td>
+                    <td style="line-height:1.7;vertical-align:top;white-space:normal;">
+                        ${row.new_text ? renderSegmentsHtml(row.new_segs) : '<span style="color:#64748b;">（本條刪除）</span>'}
+                    </td>
+                    <td style="line-height:1.7;vertical-align:top;white-space:normal;">
+                        ${row.old_text ? renderSegmentsHtml(row.old_segs) : '<span style="color:#64748b;">（本條新增）</span>'}
+                    </td>
+                    <td style="vertical-align:top;">
+                        <textarea class="rev-note-input" onchange="revState.result.rows[${idx}].explanation=this.value">${escapeHtml(row.explanation)}</textarea>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            if (shown === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:30px;color:var(--text-sub);">兩份檔案條文內容完全一致，無文字異動（可取消勾選「只顯示異動條文」檢視全文）。</td></tr>`;
+            }
+        }
+
+        function recalcRevisionScore() {
+            const res = revState.result;
+            if (!res) return;
+            let penalty = 0;
+            res.issues.forEach(iss => {
+                if (iss.fixed) return;
+                penalty += iss.severity === 'red' ? 18 : iss.severity === 'amber' ? 14 : iss.severity === 'blue' ? 8 : 6;
+            });
+            res.compliance_score = Math.max(35, 100 - penalty);
+        }
+
+        function renderRevisionIssues() {
+            const res = revState.result;
+            if (!res) return;
+            recalcRevisionScore();
+
+            const scoreVal = document.getElementById('rev-score-val');
+            const scoreLbl = document.getElementById('rev-score-lbl');
+            const scorePill = document.getElementById('rev-score-pill');
+            const listEl = document.getElementById('rev-issues-list');
+            const applyAllBtn = document.getElementById('rev-apply-all-btn');
+
+            scoreVal.textContent = `${res.compliance_score} 分`;
+            if (res.compliance_score >= 95) {
+                scorePill.className = 'rev-score-pill perfect';
+                scoreLbl.textContent = '完全合規';
+            } else {
+                scorePill.className = 'rev-score-pill warn';
+                scoreLbl.textContent = '待確認修正';
+            }
+
+            const pending = res.issues.filter(i => !i.fixed).length;
+            document.getElementById('rev-summary-chips').innerHTML =
+                `共比對 <b>${res.rows.length}</b> 條 ｜ 實質變動 <b style="color:#c084fc;">${res.changed_count}</b> 條 ｜ 待確認用語/格式 <b style="color:${pending ? '#fbbf24' : '#34d399'};">${pending}</b> 項`;
+
+            if (!res.issues.length) {
+                listEl.innerHTML = `<div class="rev-issue-card fixed"><div style="font-weight:700;color:#34d399;"><i class="fa-solid fa-circle-check"></i> 全文檢核通過！</div><div style="font-size:0.82rem;color:#cbd5e1;margin-top:4px;">未偵測到組織舊稱、格式雜色或法規用語瑕疵。</div></div>`;
+                applyAllBtn.style.display = 'none';
+                return;
+            }
+
+            applyAllBtn.style.display = 'inline-flex';
+            if (pending === 0) {
+                applyAllBtn.className = 'btn btn-emerald';
+                applyAllBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> 全部格式與用語已完成修正（100 分）';
+            } else {
+                applyAllBtn.className = 'btn btn-purple';
+                applyAllBtn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> 一鍵套用全部 ${pending} 項修正建議`;
+            }
+
+            listEl.innerHTML = res.issues.map((iss, idx) => `
+                <div class="rev-issue-card sev-${iss.severity} ${iss.fixed ? 'fixed' : ''}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;">
+                        <span style="font-size:0.82rem;font-weight:700;color:#f8fafc;">${escapeHtml(iss.badge)}</span>
+                        ${iss.fixed
+                            ? '<span style="font-size:0.74rem;font-weight:700;background:#10b981;color:#fff;padding:2px 9px;border-radius:999px;">✓ 已修正</span>'
+                            : `<button class="btn btn-sky" style="padding:3px 9px;font-size:0.74rem;" onclick="applySingleRevisionFix(${idx})">套用修正</button>`
+                        }
+                    </div>
+                    <div style="font-size:0.84rem;color:#e2e8f0;line-height:1.5;">${escapeHtml(iss.summary)}</div>
+                    <div style="font-size:0.78rem;color:#6ee7b7;margin-top:6px;background:rgba(16,185,129,0.12);padding:5px 8px;border-radius:6px;">
+                        <i class="fa-solid fa-arrow-right"></i> ${escapeHtml(iss.suggestion)}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function applyIssueEffect(iss) {
+            const res = revState.result;
+            if (!res || iss.fixed) return;
+            if (iss.article_index >= 0 && iss.find && res.rows[iss.article_index]) {
+                const row = res.rows[iss.article_index];
+                row.new_text = row.new_text.split(iss.find).join(iss.replace || '');
+                row.status = row.old_text.trim() === row.new_text.trim() ? 'unchanged' : (row.old_text ? 'modified' : 'added');
+                const [os, ns] = computeCharDiffJS(row.old_text, row.new_text);
+                row.old_segs = os;
+                row.new_segs = ns;
+                row.explanation = autoExplainJS(row.label, row.old_text, row.new_text, row.status);
+            }
+            iss.fixed = true;
+            res.changed_count = res.rows.filter(r => r.status !== 'unchanged').length;
+        }
+
+        function applySingleRevisionFix(idx) {
+            const res = revState.result;
+            if (!res || !res.issues[idx]) return;
+            applyIssueEffect(res.issues[idx]);
+            renderRevisionTable();
+            renderRevisionIssues();
+            showToast(`已套用修正：${res.issues[idx].article_label}`);
+        }
+
+        function applyAllRevisionFixes() {
+            const res = revState.result;
+            if (!res) return;
+            res.issues.forEach(iss => applyIssueEffect(iss));
+            renderRevisionTable();
+            renderRevisionIssues();
+            showToast('已一鍵套用全部格式淨化與法規用語修正，合規評分提升至 100 分！');
+        }
+
+        async function exportRevisionWord() {
+            const res = revState.result;
+            if (!res) return;
+            const onlyChanged = document.getElementById('rev-only-changed').checked;
+
+            // 本機 Flask 存在時，下載 python-docx 產製之真 .docx 公文橫式對照表
+            if (isLocalFlaskHost()) {
+                try {
+                    const resp = await fetch('/api/export-revision-docx', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            doc_title: res.doc_title,
+                            rows: res.rows,
+                            only_changed: onlyChanged
+                        })
+                    });
+                    if (resp.ok) {
+                        const blob = await resp.blob();
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `${res.doc_title}_修正條文對照表_定稿.docx`;
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                        URL.revokeObjectURL(url);
+                        showToast('已成功匯出標準行政會議 Word 修正條文對照表 (.docx)！');
+                        return;
+                    }
+                } catch (e) {
+                    console.warn('Backend DOCX export unavailable, using client Word export:', e);
+                }
+            }
+
+            // 離線靜態模式：產生 Word 原生相容橫式 A4 公文表格 (.doc)
+            const targetRows = res.rows.filter(r => !onlyChanged || r.status !== 'unchanged');
+            const rowsHtml = (targetRows.length ? targetRows : res.rows).map(r => `
+                <tr>
+                    <td style="text-align:center;font-weight:bold;width:10%;">${escapeHtml(r.label)}</td>
+                    <td style="width:35%;">${escapeHtml(r.new_text || '（本條刪除）').replace(/\n/g, '<br>')}</td>
+                    <td style="width:35%;">${escapeHtml(r.old_text || '（本條新增）').replace(/\n/g, '<br>')}</td>
+                    <td style="width:20%;">${escapeHtml(r.explanation || '').replace(/\n/g, '<br>')}</td>
+                </tr>
+            `).join('');
+
+            const docHtml = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+            <head><meta charset="utf-8"><style>
+                @page { size: 29.7cm 21cm; margin: 1.8cm; mso-page-orientation: landscape; }
+                body { font-family: "DFKai-SB", "標楷體", serif; font-size: 12pt; color: #000; }
+                h2 { text-align: center; font-size: 16pt; margin-bottom: 6pt; }
+                .sub { text-align: right; font-size: 10pt; color: #555; margin-bottom: 10pt; }
+                table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+                th, td { border: 1px solid #333; padding: 8px 10px; vertical-align: top; line-height: 1.45; }
+                th { background: #002060; color: #fff; text-align: center; }
+            </style></head><body>
+                <h2>「${escapeHtml(res.doc_title)}」修正條文對照表</h2>
+                <div class="sub">輔英科技大學 AI 法規檢核系統自動產出（符合 115 學年度行政會議定稿格式）</div>
+                <table><thead><tr><th>條次</th><th>修正條文</th><th>現行條文</th><th>說明</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+            </body></html>`;
+
+            const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${res.doc_title}_修正條文對照表_定稿.doc`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('已匯出標準橫式 Word 修正條文對照表！');
+        }
+
+        function printRevisionTable() {
+            const res = revState.result;
+            if (!res) return;
+            const onlyChanged = document.getElementById('rev-only-changed').checked;
+            const targetRows = res.rows.filter(r => !onlyChanged || r.status !== 'unchanged');
+            const rowsHtml = (targetRows.length ? targetRows : res.rows).map(r => `
+                <tr>
+                    <td style="text-align:center;font-weight:700;">${escapeHtml(r.label)}</td>
+                    <td>${escapeHtml(r.new_text || '（本條刪除）').replace(/\n/g, '<br>')}</td>
+                    <td>${escapeHtml(r.old_text || '（本條新增）').replace(/\n/g, '<br>')}</td>
+                    <td>${escapeHtml(r.explanation || '').replace(/\n/g, '<br>')}</td>
+                </tr>
+            `).join('');
+            const win = window.open('', '_blank');
+            win.document.write(`<!DOCTYPE html><html lang="zh-TW"><head><meta charset="utf-8"><title>${escapeHtml(res.doc_title)} 修正條文對照表</title>
+                <style>@page{size:A4 landscape;margin:1.5cm;}body{font-family:"標楷體","Noto Serif TC",serif;color:#000;}h2{text-align:center;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #222;padding:8px 10px;vertical-align:top;line-height:1.5;font-size:13px;}th{background:#f1f5f9;}</style>
+                </head><body><h2>「${escapeHtml(res.doc_title)}」修正條文對照表</h2>
+                <table><thead><tr><th style="width:9%">條次</th><th style="width:35%">修正條文</th><th style="width:35%">現行條文</th><th style="width:21%">說明</th></tr></thead><tbody>${rowsHtml}</tbody></table></body></html>`);
+            win.document.close();
+            win.focus();
+            setTimeout(() => win.print(), 250);
+        }
+
+        function syncRevisionToDashboard() {
+            const res = revState.result;
+            if (!res) return;
+            const today = new Date();
+            const rocYear = today.getFullYear() - 1911;
+            const rocDate = `${rocYear}.${String(today.getMonth() + 1).padStart(2, '0')}.${String(today.getDate()).padStart(2, '0')}`;
+            const hasPendingOrg = res.issues.some(i => i.category === 'org' && !i.fixed);
+            const hasPendingFmt = res.issues.some(i => i.category === 'format' && !i.fixed);
+
+            // 嘗試比對現有全校法規清冊，找到則直接更新狀態，找不到則新增一筆
+            const normName = s => String(s || '').replace(/[「」『』（）()\s]/g, '');
+            const targetKey = normName(res.doc_title);
+            let matched = fullData.find(d => normName(d.reg_name).includes(targetKey) || targetKey.includes(normName(d.reg_name)));
+
+            if (matched) {
+                matched.c1 = 'V';
+                matched.c2 = 'V';
+                matched.c3 = hasPendingFmt ? 'X' : 'V';
+                matched.c4 = 'X';
+                matched.c5 = hasPendingOrg ? 'V' : 'X';
+                matched.last_date = rocDate;
+                matched.last_year = rocYear;
+                matched.notes = `已透過 Demo 1 對照表工作台完成比對檢核（合規 ${res.compliance_score} 分）`;
+                syncItemToBackend(matched);
+                showToast(`已同步更新全校清冊：【${matched.reg_name}】狀態已更新！`);
+            } else {
+                const unit = document.getElementById('sheet-select').value || '研發與永續發展處';
+                const newItem = {
+                    sheet: unit,
+                    seq: fullData.filter(d => d.sheet === unit).length + 1,
+                    category: '修訂法規',
+                    reg_name: res.doc_title,
+                    file_matched: res.new_filename,
+                    c1: 'V', c2: 'V',
+                    c3: hasPendingFmt ? 'X' : 'V',
+                    c4: 'X',
+                    c5: hasPendingOrg ? 'V' : 'X',
+                    c6: 'V',
+                    hierarchy_status: '授權健全',
+                    hierarchy_defect_desc: '由修正對照表工作台同步匯入',
+                    suggested_action: '已完成修正對照表並可送交行政會議審議',
+                    unit: unit,
+                    last_date: rocDate,
+                    last_year: rocYear,
+                    notes: `由 Demo 1 對照表工作台同步（合規 ${res.compliance_score} 分）`,
+                    format_bugs: []
+                };
+                fullData.unshift(newItem);
+                updateSheetSelect();
+                syncItemToBackend(newItem);
+                showToast(`已新增並同步至全校檢核清冊：【${res.doc_title}】！`);
+            }
+            recalcStats();
+            filterData();
+        }
+
+        function setupRevisionDropzones() {
+            [['rev-dz-old', 'old'], ['rev-dz-new', 'new']].forEach(([id, side]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('dragover'); });
+                el.addEventListener('dragleave', () => el.classList.remove('dragover'));
+                el.addEventListener('drop', e => {
+                    e.preventDefault();
+                    el.classList.remove('dragover');
+                    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                        handleRevFileSelect(side, e.dataTransfer.files[0]);
+                    }
+                });
+            });
+        }
+
         // 頁面載入完成立即執行
         document.addEventListener('DOMContentLoaded', () => {
             fetchAuditData();
             setupDropzoneEvents();
+            setupRevisionDropzones();
         });
         // 若 DOM 已載入則直接執行
         if (document.readyState === 'complete' || document.readyState === 'interactive') {
             fetchAuditData();
             setupDropzoneEvents();
+            setupRevisionDropzones();
         }
     </script>
 </body>

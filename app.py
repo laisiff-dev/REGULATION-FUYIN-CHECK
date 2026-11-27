@@ -1,14 +1,21 @@
+import io
 import os
 import json
 import glob
 import openpyxl
 from flask import Flask, render_template, jsonify, request, send_file
 from audit_engine import run_compliance_audit, parse_docx
+from revision_engine import (
+    parse_uploaded_bytes,
+    compare_regulations,
+    export_revision_docx_bytes,
+)
 
 app = Flask(__name__)
 
 DB_FILE = 'audit_results.json'
 EXCEL_FILE = '115年法規清單檢核表_已完成檢核.xlsx'
+DEMO_VIDEO_FILE = 'Demo1_法規檢核操作說明短片.mp4'
 
 def load_db():
     if not os.path.exists(DB_FILE):
@@ -134,6 +141,95 @@ def download_excel():
             download_name='115年法規清單檢核表_已完成檢核.xlsx'
         )
     return jsonify({'status': 'error', 'message': '報表檔案不存在'}), 404
+
+
+@app.route('/api/compare-regulations', methods=['POST'])
+def api_compare_regulations():
+    """Demo 1 核心 API：上傳新舊條文檔案或文字，30 秒內產出修正對照表並檢核格式與用語。"""
+    try:
+        old_format_bugs = []
+        new_format_bugs = []
+
+        if request.content_type and 'multipart/form-data' in request.content_type:
+            old_file = request.files.get('old_file')
+            new_file = request.files.get('new_file')
+            old_text = request.form.get('old_text', '')
+            new_text = request.form.get('new_text', '')
+            old_filename = request.form.get('old_filename', '現行條文')
+            new_filename = request.form.get('new_filename', '修正草案')
+
+            if old_file and old_file.filename:
+                parsed_old = parse_uploaded_bytes(old_file.filename, old_file.read())
+                old_text = parsed_old['text']
+                old_filename = parsed_old['filename']
+                old_format_bugs = parsed_old['format_bugs']
+
+            if new_file and new_file.filename:
+                parsed_new = parse_uploaded_bytes(new_file.filename, new_file.read())
+                new_text = parsed_new['text']
+                new_filename = parsed_new['filename']
+                new_format_bugs = parsed_new['format_bugs']
+        else:
+            payload = request.get_json(silent=True) or {}
+            old_text = payload.get('old_text', '')
+            new_text = payload.get('new_text', '')
+            old_filename = payload.get('old_filename', '現行條文')
+            new_filename = payload.get('new_filename', '修正草案')
+            old_format_bugs = payload.get('old_format_bugs', [])
+            new_format_bugs = payload.get('new_format_bugs', [])
+
+        if not old_text.strip() or not new_text.strip():
+            return jsonify({'status': 'error', 'message': '請同時提供「現行條文」與「修正草案」內容'}), 400
+
+        result = compare_regulations(
+            old_text=old_text,
+            new_text=new_text,
+            old_filename=old_filename,
+            new_filename=new_filename,
+            old_format_bugs=old_format_bugs,
+            new_format_bugs=new_format_bugs,
+        )
+        return jsonify({'status': 'success', 'result': result})
+    except Exception as e:
+        return jsonify({'status': 'error', 'message': f'比對解析失敗：{str(e)}'}), 500
+
+
+@app.route('/api/export-revision-docx', methods=['POST'])
+def api_export_revision_docx():
+    """匯出標準行政會議規格之橫式 A4 Word (.docx) 修正條文對照表。"""
+    try:
+        payload = request.get_json(silent=True) or {}
+        doc_title = payload.get('doc_title', '法規')
+        rows = payload.get('rows', [])
+        only_changed = bool(payload.get('only_changed', True))
+
+        if not rows:
+            return jsonify({'status': 'error', 'message': '無可匯出的條文資料'}), 400
+
+        docx_bytes = export_revision_docx_bytes(
+            doc_title=doc_title,
+            rows=rows,
+            only_changed=only_changed,
+            clean_mode=True,
+        )
+        safe_title = ''.join(ch for ch in doc_title if ch not in '\\/:*?"<>|')[:40] or '法規'
+        return send_file(
+            io.BytesIO(docx_bytes),
+            mimetype='application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            as_attachment=True,
+            download_name=f'{safe_title}_修正條文對照表_定稿.docx',
+        )
+    except Exception as e:
+        return jsonify({'status': 'error', 'message': f'Word 匯出失敗：{str(e)}'}), 500
+
+
+@app.route('/api/demo-video', methods=['GET'])
+def api_demo_video():
+    """串流播放 Demo 1 操作說明短片 (支援進度條跳轉)。"""
+    if os.path.exists(DEMO_VIDEO_FILE):
+        return send_file(DEMO_VIDEO_FILE, mimetype='video/mp4', conditional=True)
+    return jsonify({'status': 'error', 'message': '操作說明影片檔不存在'}), 404
+
 
 if __name__ == '__main__':
     print("啟動 輔英科技大學 研發處法規檢核 Web 系統 [http://127.0.0.1:5000]")
