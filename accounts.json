@@ -1,0 +1,582 @@
+[
+  {
+    "staff_id": "ADMIN-RD",
+    "name": "研發長（研發與永續發展處）",
+    "category": "系統管理者",
+    "role": "admin",
+    "allowed_sheets": [
+      "*"
+    ],
+    "password_hash": "c32f27ff146aa1dcf7d528d004c9acd8d9812554b3cf1bbb42c83f347cf7b401",
+    "active": true,
+    "protected": true
+  },
+  {
+    "staff_id": "ADMIN-SEC",
+    "name": "主任秘書（秘書處）",
+    "category": "系統管理者",
+    "role": "admin",
+    "allowed_sheets": [
+      "*"
+    ],
+    "password_hash": "9785b197607c3dcdd8ea4c1baa8389941a659a018bbd4306f20003b81cfb4813",
+    "active": true,
+    "protected": true
+  },
+  {
+    "staff_id": "FY-A01",
+    "name": "董事會",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "董事會"
+    ],
+    "password_hash": "84d74f81eb88b2ca582a25169ffc8f85bbefc212bb0b1375e7380640db7acceb",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A02",
+    "name": "秘書處（含校長室、公關校友室）",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "秘書室",
+      "校長室",
+      "秘書處",
+      "公共事務暨校友服務室"
+    ],
+    "password_hash": "aae8c6bbf6e3371b90ae9410f6fa02dae94367e4f23e66a7a6b6422a37fd6e7e",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A03",
+    "name": "教務處",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "教務處"
+    ],
+    "password_hash": "a4948c3f98a9418783548cd3572c34f48c4c78d0db8d163976eff4da33f4753d",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A04",
+    "name": "學生事務處",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "學務處",
+      "學生事務處"
+    ],
+    "password_hash": "266d149843ec0fb2a9554e3f8dc26dee3ee2341e9dae8645746ddd7b943b0a42",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A05",
+    "name": "總務處",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "總務處"
+    ],
+    "password_hash": "29e74fca8d38713012d6d33358078194a049757c93cfd402eaeea74f3891e52d",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A06",
+    "name": "研發與永續發展處",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "研發與永續發展處",
+      "研發處",
+      "研究暨產學發展處"
+    ],
+    "password_hash": "878cba5908dd30f2c8dd511a8bf8aae23031ab9ca672cc6a87d7091c07f243e0",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A07",
+    "name": "圖書暨資訊處",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "圖資處",
+      "圖書暨資訊處"
+    ],
+    "password_hash": "536174b7753882eeb21b2aa029177e5d3c9aaf3a9254bb2ff19a0232e206e873",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A08",
+    "name": "國際暨兩岸事務處",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "國際處",
+      "國際暨兩岸事務處"
+    ],
+    "password_hash": "424a51ef89f41c8989673fd7d651b189f828962cd8d92d1fce7f322196a64722",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A09",
+    "name": "人事室",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "人事室"
+    ],
+    "password_hash": "9b08faaa7f4d8bac22f19b5748f682757997b48c6cd0d0b9580c9692f49183a4",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A10",
+    "name": "會計室",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "會計室"
+    ],
+    "password_hash": "7f6e29aa514a649a4cd37e2ebe5ec92228eba66f88ac6e6d1cac72ea6216d123",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A11",
+    "name": "稽核室",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "稽核室"
+    ],
+    "password_hash": "d2bcffdacdb9fec52d11c03b30a43f78156c4fab3ec52fde20c4b58aa2f7f72b",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A12",
+    "name": "環境安全衛生中心",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "環境安全衛生中心"
+    ],
+    "password_hash": "fa78deabf94e8b09b20de26a0472eca67cffed52ba8ee2143844e9dc56d6f92f",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A13",
+    "name": "健康與體育發展處（含體育暨健康促進中心）",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "體育暨健康促進中心",
+      "健康與體育發展處",
+      "健康暨體育發展處"
+    ],
+    "password_hash": "f2afd848416145e8f3636b1b363b0f2f2f319a2b09967d97c4f5ede8271e8481",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A14",
+    "name": "推廣教育中心",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "推廣教育中心"
+    ],
+    "password_hash": "6cc63791a002ec5b4169655b618fabf10186b4472dd0c17377d83e481fed07d1",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A15",
+    "name": "老化及疾病預防研究中心",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "老化及疾病預防研究中心"
+    ],
+    "password_hash": "259d28144bed2861c642851f5e2e52900bd68e91f8f0014765dd11b8ec63d0f7",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A16",
+    "name": "校務研究與永續發展中心",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "校務研究與永續發展中心"
+    ],
+    "password_hash": "0b2ac7d80068a4d8a8effa5d54775694d841ea27d91371c0f9894b6247c09db6",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A17",
+    "name": "共同教育中心",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "共同教育中心"
+    ],
+    "password_hash": "225e7ca97bd157bd185df664601bcdac2aa526675bf249a3a397d9b58c68cfa9",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A18",
+    "name": "產學合作暨智財管理委員會",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "產學合作暨智財管理委員會"
+    ],
+    "password_hash": "79a2852dfb8e1d8fe2479ac5e510458875ec97965671b04a5fa5a2188d92bc84",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A19",
+    "name": "學術誠信與研究倫理委員會",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "學術誠信與研究倫理委員會"
+    ],
+    "password_hash": "dc28928dcd06b75bc6fcb5e65234071180444ab5326220b74af100297aa1220d",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-A20",
+    "name": "附設醫院與幼兒園",
+    "category": "行政單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "附設醫院與幼兒園"
+    ],
+    "password_hash": "04d5398ce6258a284c9cc0f0125c516c66c90160d0ddbb4525a0e0188c0a9ddc",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-C01",
+    "name": "護理學院（含所屬各系）",
+    "category": "學術單位｜護理學院",
+    "role": "college",
+    "allowed_sheets": [
+      "護理學院",
+      "護理系(所、科)",
+      "學士後護理系",
+      "健康事業管理系",
+      "高齡及長期照護事業系",
+      "助產與婦嬰健康照護系"
+    ],
+    "password_hash": "26865f3462b53328aaa83784a049c904390f41d8eff8f08f12476e9e66699146",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D01",
+    "name": "護理系暨碩士班",
+    "category": "學術單位｜護理學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "護理系(所、科)",
+      "護理系暨碩士班",
+      "護理系"
+    ],
+    "password_hash": "c4b9e40c049a15d86e53c21c94bc99d8cc8e82627229f2ae330733cb4ded66f5",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D02",
+    "name": "學士後護理系",
+    "category": "學術單位｜護理學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "學士後護理系"
+    ],
+    "password_hash": "60acb11df0b50d67f2b6ac8b1424af5c254ef3e7bca0a4a4ae429a2cf9fb30bf",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D03",
+    "name": "健康事業管理系",
+    "category": "學術單位｜護理學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "健康事業管理系"
+    ],
+    "password_hash": "63f403888fe1ee545030bda31df89204745d2a661395e5c15635de09c254ae95",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D04",
+    "name": "高齡及長期照護事業系暨碩士班",
+    "category": "學術單位｜護理學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "高齡及長期照護事業系",
+      "高齡及長期照護事業系暨碩士班"
+    ],
+    "password_hash": "6699bedef044db37d812f0632c48a83b20675ebeb563934ee193266a964ee57d",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D05",
+    "name": "助產與婦嬰健康照護系（歷史系所）",
+    "category": "學術單位｜護理學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "助產與婦嬰健康照護系"
+    ],
+    "password_hash": "b4068ef6797d6183455b241f15dc2e2123ea89cdcc6808d9b001d613fea4a6c7",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-C02",
+    "name": "醫學與健康學院（含所屬各系）",
+    "category": "學術單位｜醫學與健康學院",
+    "role": "college",
+    "allowed_sheets": [
+      "醫學與健康學院",
+      "醫學檢驗生物技術系暨碩士班",
+      "物理治療系",
+      "保健營養系",
+      "健康美容系"
+    ],
+    "password_hash": "e244db9f65ccce1f2e5e37d3c0706ea4fe828d169109a4e14b9e99377d6326da",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D06",
+    "name": "醫學檢驗生物技術系暨碩士班",
+    "category": "學術單位｜醫學與健康學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "醫學檢驗生物技術系暨碩士班",
+      "醫學檢驗生物技術系(科)",
+      "醫學檢驗生物技術系"
+    ],
+    "password_hash": "39cfd17363bc390c0456087a3f9e813a120e91600fb3fee2da73c4d311f6993f",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D07",
+    "name": "物理治療系",
+    "category": "學術單位｜醫學與健康學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "物理治療系"
+    ],
+    "password_hash": "61c1720c0b9958eaf89f404ebdc3d6e39bcfa1c12f398505641d677942d75d73",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D08",
+    "name": "保健營養系暨碩士班",
+    "category": "學術單位｜醫學與健康學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "保健營養系",
+      "保健營養系暨碩士班"
+    ],
+    "password_hash": "262a5cf619f4d34b8059cad6f84a7d6f3f92a38b93b8b2df73fd87cbb8982e27",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D09",
+    "name": "健康美容系",
+    "category": "學術單位｜醫學與健康學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "健康美容系"
+    ],
+    "password_hash": "7f6a5c842d7adde7c73558760e50489bf5d3ac8d1c8a049ba934fc90f047bb56",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-C03",
+    "name": "環境與生命學院（含所屬各系）",
+    "category": "學術單位｜環境與生命學院",
+    "role": "college",
+    "allowed_sheets": [
+      "環境與生命學院",
+      "環境工程與科學系(科)",
+      "職業安全衛生系",
+      "應用化學及材料科學系",
+      "生物科技與綠色產業系暨碩士班",
+      "化學工程與生物科技系"
+    ],
+    "password_hash": "59903119b5838edb5b8ba50619e0d7ba300b860539a8a84e905c805f3cb8b187",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D10",
+    "name": "環境工程與科學系暨碩士班",
+    "category": "學術單位｜環境與生命學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "環境工程與科學系(科)",
+      "環境工程與科學系暨碩士班",
+      "環境工程與科學系"
+    ],
+    "password_hash": "4069e2ed3f6f7ebb631435b3f8cb7df191a0edee43941655291cfc6326764067",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D11",
+    "name": "職業安全衛生系",
+    "category": "學術單位｜環境與生命學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "職業安全衛生系"
+    ],
+    "password_hash": "a6f65933c425d84ed42229a5682bf2336163a2b4019c88616d76158070233dfe",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D12",
+    "name": "應用化學及材料科學系",
+    "category": "學術單位｜環境與生命學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "應用化學及材料科學系"
+    ],
+    "password_hash": "99ad646d4aea8d1a2215993912800f52826abd9f4656538f048399752a76b1b0",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D13",
+    "name": "生物科技與綠色產業系暨碩士班",
+    "category": "學術單位｜環境與生命學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "生物科技與綠色產業系暨碩士班",
+      "生物科技與綠色產業系",
+      "生物科技系"
+    ],
+    "password_hash": "717a85dd56e8213ec33347c1f2389f7c86a304e2e13ebda1a0b69391ad687caa",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D14",
+    "name": "化學工程與生物科技系",
+    "category": "學術單位｜環境與生命學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "化學工程與生物科技系"
+    ],
+    "password_hash": "2dbdbe8f36abf52813fa2e73c7735fc1cf8bddaa9f6d2de6815afbff2a22ae3c",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-C04",
+    "name": "人文與管理學院（含所屬各系）",
+    "category": "學術單位｜人文與管理學院",
+    "role": "college",
+    "allowed_sheets": [
+      "人文與管理學院",
+      "資訊科技與管理系",
+      "休閒與遊憩事業管理系",
+      "幼兒保育暨產業系",
+      "應用外語系(科)"
+    ],
+    "password_hash": "60ae2a63a196bc667eb52772a4128c2c3a7e80d93fe433d15a00eaa7345175ee",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D15",
+    "name": "資訊科技與管理系",
+    "category": "學術單位｜人文與管理學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "資訊科技與管理系"
+    ],
+    "password_hash": "753aa1fface7fdfe63ff4df9c9964810055d5c7793ff804a9c435847ab5359a5",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D16",
+    "name": "休閒與遊憩事業管理系",
+    "category": "學術單位｜人文與管理學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "休閒與遊憩事業管理系"
+    ],
+    "password_hash": "14796f1caa4f9368c5bbcc3d977b80290a61887050ce9df460475df7a43586e8",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D17",
+    "name": "幼兒保育暨產業系暨碩士班",
+    "category": "學術單位｜人文與管理學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "幼兒保育暨產業系",
+      "幼兒保育暨產業系暨碩士班"
+    ],
+    "password_hash": "071c8456ccfd15df173fd6f954b4720f9b786352ff1f4b440400388f70e3921c",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-D18",
+    "name": "應用外語系",
+    "category": "學術單位｜人文與管理學院",
+    "role": "unit",
+    "allowed_sheets": [
+      "應用外語系(科)",
+      "應用外語系"
+    ],
+    "password_hash": "3961c37079cde3a7d0ec6933c8f32c139d3b7645f61e89f92e3d1de1ba1c3002",
+    "active": true,
+    "protected": false
+  },
+  {
+    "staff_id": "FY-I01",
+    "name": "高齡全程照顧人才培育中心",
+    "category": "獨立單位",
+    "role": "unit",
+    "allowed_sheets": [
+      "高齡全程照顧人才培育中心"
+    ],
+    "password_hash": "43d49390bb4b0a045731887e2c0f4cbbe5274e540aaf96d9eb38feafe3beaa63",
+    "active": true,
+    "protected": false
+  }
+]

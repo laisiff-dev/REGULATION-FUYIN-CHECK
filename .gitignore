@@ -10,3 +10,6 @@ Thumbs.db
 # 法規目錄頁快取（fetch_fy_regulations.py）
 .cache/
 scratch/
+
+# 含預設初始密碼之本機配發清冊（僅供本機與管理者留存，不推送至公開遠端）
+單位職編帳號與權限管理對照表.md
