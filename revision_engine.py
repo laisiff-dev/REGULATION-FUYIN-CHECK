@@ -417,6 +417,92 @@ def run_terminology_and_format_check(
                 "replace": None,
                 "fixed": False,
             })
+            issue_seq += 1
+
+        # 6. 新增圖檔規則 R1～R4：法規程序適法性、末點層級、法規命名與提案前置程序
+        full_new_text = "\n".join(r.get("new_text", "") for r in rows if r.get("status") != "deleted")
+        last_idx = len(rows) - 1
+        last_row = rows[last_idx]
+        last_txt = last_row.get("new_text", "")
+        has_school_title = "輔英科技大學" in doc_title
+        chuwu_only = (
+            ("處務會議" in last_txt or "室務會議" in last_txt)
+            and not any(m in last_txt for m in ("行政會議", "校務會議", "教務會議", "學生事務會議", "學務會議", "校教評會", "委員會"))
+        )
+        has_ext_rights = bool(re.search(r"獎懲|獎勵|獎助|獎學金|補助|成績|考試|學分|場地借用|收費|教職員生|本校學生|本校教師|升等|聘任|評鑑", full_new_text))
+        has_budget_hr = bool(re.search(r"經費|預算|核銷|會計|支應|收費|補助|獎金|人事|考核|考評|跨單位|跨處室", full_new_text))
+
+        # R1: 處務會議越權檢核
+        if chuwu_only and (has_school_title or has_ext_rights or has_budget_hr):
+            issues.append({
+                "id": f"iss_{issue_seq}",
+                "category": "org",
+                "severity": "red",
+                "badge": "🔴 處務會議程序越權（新規R1）",
+                "article_label": last_row["label"],
+                "article_index": last_idx,
+                "summary": f"{last_row['label']}僅經處務會議通過，但冠有校名或涉及外部師生權益／經費跨單位權責",
+                "suggestion": "依《法規程序之適法性參考》須提升至「行政會議」（或教務／學生事務會議）通過，陳請校長核定後公布實施",
+                "find": "處務會議",
+                "replace": "行政會議",
+                "fixed": False,
+            })
+            issue_seq += 1
+
+        # R2: 末點修正條款檢核
+        if re.search(r"會議通過", last_txt) and "修正時亦同" not in last_txt and "修正亦同" not in last_txt:
+            issues.append({
+                "id": f"iss_{issue_seq}",
+                "category": "term",
+                "severity": "blue",
+                "badge": "🔵 末點程序規範（新規R2）",
+                "article_label": last_row["label"],
+                "article_index": last_idx,
+                "summary": f"{last_row['label']}未載明「修正時亦同」修訂程序",
+                "suggestion": "建議依《法規訂定流程注意事項》補齊「，修正時亦同。」",
+                "find": None,
+                "replace": None,
+                "fixed": False,
+            })
+            issue_seq += 1
+
+        # R3: 非校級會議命名建議（避免全數使用「要點」）
+        if (chuwu_only or any(m in last_txt for m in ("院務會議", "系務會議", "中心會議"))) and "要點" in doc_title:
+            alt = "計畫" if re.search(r"教育部|專案|年度", doc_title + full_new_text[:300]) else (
+                "方案" if re.search(r"因應|政策|策略|安心就學|彈性修業", doc_title + full_new_text[:300]) else "注意事項或須知"
+            )
+            issues.append({
+                "id": f"iss_{issue_seq}",
+                "category": "hierarchy",
+                "severity": "purple",
+                "badge": "🟣 法規命名參考（新規R3）",
+                "article_label": "法規名稱",
+                "article_index": 0,
+                "summary": f"非校級會議通過之規範使用「要點」，恐造成與校級行政規則層級混淆",
+                "suggestion": f"依《法規命名參考》建議改稱「{alt}」（且院系內規免列入全校法規網）",
+                "find": None,
+                "replace": None,
+                "fixed": False,
+            })
+            issue_seq += 1
+
+        # R4: 提案前置程序提醒（副校長／校長同意、會計室主任討論）
+        if has_ext_rights or has_budget_hr:
+            acct_tip = "；因涉及經費預算／核銷，務必先與會計室主任討論" if has_budget_hr else ""
+            issues.append({
+                "id": f"iss_{issue_seq}",
+                "category": "hierarchy",
+                "severity": "amber",
+                "badge": "🟠 提案前置程序提醒（新規R4）",
+                "article_label": "提案作業",
+                "article_index": -1,
+                "summary": "本案涉及教職員工生權益或經費制度，提案前須完成校內前置報告",
+                "suggestion": f"依秘書處作業原則，須先由一級主管向副校長、校長報告並經同意後始得提案{acct_tip}",
+                "find": None,
+                "replace": None,
+                "fixed": False,
+            })
+            issue_seq += 1
 
     # 計算合規評分
     penalty = 0

@@ -17,7 +17,10 @@ import re
 import json
 import unicodedata
 import docx
-import fitz  # PyMuPDF
+try:
+    import fitz  # PyMuPDF
+except ImportError:
+    fitz = None
 import openpyxl
 from openpyxl.styles import Alignment, Font, PatternFill, Border, Side
 
