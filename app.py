@@ -466,6 +466,66 @@ def api_export_revision_docx():
         return jsonify({'status': 'error', 'message': f'Word 匯出失敗：{str(e)}'}), 500
 
 
+@app.route('/api/export-draft-docx', methods=['POST'])
+@login_required
+def api_export_draft_docx():
+    """匯出純黑標楷體、無底線無雜色之《修正草案》Word (.docx) 定稿檔，供留存或下一輪再匯入比對。"""
+    try:
+        import docx as py_docx
+        from docx.enum.text import WD_ALIGN_PARAGRAPH
+        from docx.oxml.ns import qn
+        from docx.shared import Cm, Pt, RGBColor
+
+        payload = request.get_json(silent=True) or {}
+        doc_title = (payload.get('doc_title') or '法規修正草案').strip()
+        draft_text = (payload.get('draft_text') or '').strip()
+        if not draft_text:
+            return jsonify({'status': 'error', 'message': '無可匯出的修正草案內容'}), 400
+
+        document = py_docx.Document()
+        sec = document.sections[0]
+        sec.top_margin = Cm(2.0)
+        sec.bottom_margin = Cm(2.0)
+        sec.left_margin = Cm(2.2)
+        sec.right_margin = Cm(2.2)
+
+        p_t = document.add_paragraph()
+        p_t.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_t.paragraph_format.space_after = Pt(8)
+        r_t = p_t.add_run(doc_title)
+        r_t.font.name = '標楷體'
+        r_t._element.rPr.rFonts.set(qn('w:eastAsia'), '標楷體')
+        r_t.font.size = Pt(16)
+        r_t.bold = True
+        r_t.font.color.rgb = RGBColor(0, 0, 0)
+
+        for line in draft_text.splitlines():
+            ln = line.strip()
+            if not ln:
+                continue
+            p = document.add_paragraph()
+            p.paragraph_format.space_after = Pt(4)
+            p.paragraph_format.line_spacing = 1.3
+            r = p.add_run(ln)
+            r.font.name = '標楷體'
+            r._element.rPr.rFonts.set(qn('w:eastAsia'), '標楷體')
+            r.font.size = Pt(12)
+            r.font.color.rgb = RGBColor(0, 0, 0)
+
+        buf = io.BytesIO()
+        document.save(buf)
+        buf.seek(0)
+        safe_title = ''.join(ch for ch in doc_title if ch not in '\\/:*?"<>|')[:40] or '法規'
+        return send_file(
+            buf,
+            mimetype='application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            as_attachment=True,
+            download_name=f'{safe_title}_修正草案_純淨定稿.docx',
+        )
+    except Exception as e:
+        return jsonify({'status': 'error', 'message': f'修正草案 Word 匯出失敗：{str(e)}'}), 500
+
+
 @app.route('/api/demo-video', methods=['GET'])
 def api_demo_video():
     """串流播放 Demo 1 操作說明短片 (支援進度條跳轉)。"""

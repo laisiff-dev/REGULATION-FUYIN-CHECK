@@ -1,13 +1,14 @@
 [
   {
-    "staff_id": "ADMIN-RD",
+    "staff_id": "ZH177",
     "name": "研發長（研發與永續發展處）",
     "category": "系統管理者",
     "role": "admin",
     "allowed_sheets": [
       "*"
     ],
-    "password_hash": "c32f27ff146aa1dcf7d528d004c9acd8d9812554b3cf1bbb42c83f347cf7b401",
+    "password_hash": "",
+    "passwordless": true,
     "active": true,
     "protected": true
   },

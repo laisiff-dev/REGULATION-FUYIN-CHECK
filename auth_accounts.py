@@ -52,18 +52,21 @@ def sanitize_account(acc: Dict) -> Dict:
         "category": acc["category"],
         "role": acc["role"],
         "allowed_sheets": acc["allowed_sheets"],
+        "passwordless": bool(acc.get("passwordless", False)),
         "active": acc.get("active", True),
         "protected": acc.get("protected", False),
     }
 
 
-def authenticate(staff_id: str, password: str) -> Optional[Dict]:
+def authenticate(staff_id: str, password: str = "") -> Optional[Dict]:
     sid = (staff_id or "").strip().upper()
-    if not sid or not password:
+    if not sid:
         return None
     for acc in load_accounts():
         if acc.get("staff_id", "").upper() == sid and acc.get("active", True):
-            if verify_password(password, acc.get("password_hash", "")):
+            if acc.get("passwordless"):
+                return sanitize_account(acc)
+            if password and verify_password(password, acc.get("password_hash", "")):
                 return sanitize_account(acc)
     return None
 
