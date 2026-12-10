@@ -180,7 +180,99 @@ for idx, d in enumerate(docs, 1):
     })
 
 audit_json_str = json.dumps(audit_report_data, ensure_ascii=False)
-units_options_html = '\n'.join([f'<option value="{u}">{u}</option>' for u in all_units])
+
+STRUCTURED_REPORT_GROUPS = [
+    ("🏛️ 行政單位 (一級處室、中心與專門委員會)", [
+        ("董事會", ["董事會"], None, False, False),
+        ("秘書室 (含校長室)", ["秘書室", "校長室", "秘書處", "公共事務暨校友服務室"], None, False, False),
+        ("教務處", ["教務處"], None, False, False),
+        ("學務處", ["學務處", "學生事務處"], None, False, False),
+        ("總務處", ["總務處"], None, False, False),
+        ("研發與永續發展處", ["研發與永續發展處", "研發處", "研究暨產學發展處"], None, False, False),
+        ("國際暨兩岸事務處", ["國際暨兩岸事務處", "國際處"], None, False, False),
+        ("圖書暨資訊處", ["圖書暨資訊處", "圖資處"], None, False, False),
+        ("體育暨健康促進中心", ["體育暨健康促進中心", "健康與體育發展處", "健康暨體育發展處"], None, False, False),
+        ("人事室", ["人事室"], None, False, False),
+        ("會計室", ["會計室"], None, False, False),
+        ("稽核室", ["稽核室"], None, False, False),
+        ("推廣教育中心", ["推廣教育中心"], None, False, False),
+        ("環境安全衛生中心", ["環境安全衛生中心"], None, False, False),
+        ("老化及疾病預防研究中心", ["老化及疾病預防研究中心"], None, False, False),
+        ("校務研究與永續發展中心", ["校務研究與永續發展中心"], None, False, False),
+        ("共同教育中心", ["共同教育中心"], None, False, False),
+        ("產學合作暨智財管理委員會", ["產學合作暨智財管理委員會"], None, False, False),
+        ("學術誠信與研究倫理委員會", ["學術誠信與研究倫理委員會"], None, False, False),
+        ("附設醫院與幼兒園", ["附設醫院與幼兒園"], None, False, False),
+    ]),
+    ("🎓 學術單位 — 🩺 護理學院及所屬學系", [
+        ("護理學院 (院級規章)", ["護理學院"], "護理學院", True, True),
+        ("└─ 護理系暨碩士班", ["護理系(所、科)", "護理系暨碩士班", "護理系"], "護理系(所、科)", True, True),
+        ("└─ 學士後護理系", ["學士後護理系"], "學士後護理系", True, True),
+        ("└─ 健康事業管理系", ["健康事業管理系"], "健康事業管理系", True, True),
+        ("└─ 高齡及長期照護事業系暨碩士班", ["高齡及長期照護事業系", "高齡及長期照護事業系暨碩士班"], "高齡及長期照護事業系", True, True),
+        ("└─ 助產與婦嬰健康照護系 (歷史系所)", ["助產與婦嬰健康照護系"], "助產與婦嬰健康照護系", True, True),
+    ]),
+    ("🎓 學術單位 — 🔬 醫學與健康學院及所屬學系", [
+        ("醫學與健康學院 (院級規章)", ["醫學與健康學院"], "醫學與健康學院", True, True),
+        ("└─ 醫學檢驗生物技術系暨碩士班", ["醫學檢驗生物技術系暨碩士班", "醫學檢驗生物技術系(科)", "醫學檢驗生物技術系"], "醫學檢驗生物技術系暨碩士班", True, True),
+        ("└─ 物理治療系", ["物理治療系"], "物理治療系", True, True),
+        ("└─ 保健營養系暨碩士班", ["保健營養系", "保健營養系暨碩士班"], "保健營養系", True, True),
+        ("└─ 健康美容系", ["健康美容系"], "健康美容系", True, True),
+    ]),
+    ("🎓 學術單位 — 🌱 環境與生命學院及所屬學系", [
+        ("環境與生命學院 (院級規章)", ["環境與生命學院"], "環境與生命學院", True, True),
+        ("└─ 環境工程與科學系暨碩士班", ["環境工程與科學系(科)", "環境工程與科學系暨碩士班", "環境工程與科學系"], "環境工程與科學系(科)", True, True),
+        ("└─ 職業安全衛生系", ["職業安全衛生系"], "職業安全衛生系", True, True),
+        ("└─ 應用化學及材料科學系", ["應用化學及材料科學系"], "應用化學及材料科學系", True, True),
+        ("└─ 生物科技與綠色產業系暨碩士班", ["生物科技與綠色產業系暨碩士班", "生物科技與綠色產業系", "生物科技系"], "生物科技與綠色產業系暨碩士班", True, True),
+        ("└─ 化學工程與生物科技系", ["化學工程與生物科技系"], "化學工程與生物科技系", True, True),
+    ]),
+    ("🎓 學術單位 — 📊 人文與管理學院及所屬學系", [
+        ("人文與管理學院 (院級規章)", ["人文與管理學院"], "人文與管理學院", True, True),
+        ("└─ 資訊科技與管理系", ["資訊科技與管理系"], "資訊科技與管理系", True, True),
+        ("└─ 休閒與遊憩事業管理系", ["休閒與遊憩事業管理系"], "休閒與遊憩事業管理系", True, True),
+        ("└─ 幼兒保育暨產業系暨碩士班", ["幼兒保育暨產業系", "幼兒保育暨產業系暨碩士班"], "幼兒保育暨產業系", True, True),
+        ("└─ 應用外語系", ["應用外語系(科)", "應用外語系"], "應用外語系(科)", True, True),
+    ]),
+    ("🏫 獨立單位 — 🧡 高齡全程照顧人才培育中心", [
+        ("高齡全程照顧人才培育中心", ["高齡全程照顧人才培育中心"], "高齡全程照顧人才培育中心", True, True),
+    ]),
+]
+
+unit_doc_counts = {}
+for d in docs:
+    u_key = d.get('sheet', '')
+    unit_doc_counts[u_key] = unit_doc_counts.get(u_key, 0) + 1
+
+assigned_units = set()
+unit_optgroups = []
+total_configured_units = 0
+
+for group_label, items in STRUCTURED_REPORT_GROUPS:
+    opts = []
+    for item_name, matches, default_sheet, always_show, use_label in items:
+        matched = [u for u in all_units if u not in assigned_units and u in matches]
+        if matched:
+            for u in matched:
+                assigned_units.add(u)
+                lbl = item_name if use_label else u
+                cnt = unit_doc_counts.get(u, 0)
+                opts.append(f'<option value="{u}">{lbl} ({cnt} 案)</option>')
+                total_configured_units += 1
+        elif always_show and default_sheet:
+            lbl = item_name if use_label else default_sheet
+            opts.append(f'<option value="{default_sheet}">{lbl} (0 案)</option>')
+            total_configured_units += 1
+    if opts:
+        unit_optgroups.append(f'<optgroup label="{group_label}">\n' + '\n'.join(opts) + '\n</optgroup>')
+
+remaining_units = [u for u in all_units if u not in assigned_units]
+if remaining_units:
+    rem_opts = [f'<option value="{u}">{u} ({unit_doc_counts.get(u, 0)} 案)</option>' for u in remaining_units]
+    total_configured_units += len(remaining_units)
+    unit_optgroups.append('<optgroup label="🏢 其他學術與行政單位">\n' + '\n'.join(rem_opts) + '\n</optgroup>')
+
+units_options_html = '\n'.join(unit_optgroups)
 
 html_template = f'''<!DOCTYPE html>
 <html lang="zh-TW">
@@ -884,7 +976,7 @@ html_template = f'''<!DOCTYPE html>
                 </div>
 
                 <select id="unitFilter" class="unit-select" onchange="filterSummaryTable()">
-                    <option value="ALL">全部單位 (All 21 Units)</option>
+                    <option value="ALL">全部單位 (全校 {total_configured_units} 個行政、學術與獨立單位)</option>
                     {units_options_html}
                 </select>
 
@@ -1092,7 +1184,7 @@ graph TD
                 </div>
 
                 <select id="hierUnitFilter" class="unit-select" onchange="filterHierarchyTable()">
-                    <option value="ALL">全部單位 (All 21 Units)</option>
+                    <option value="ALL">全部單位 (全校 {total_configured_units} 個行政、學術與獨立單位)</option>
                     {units_options_html}
                 </select>
 

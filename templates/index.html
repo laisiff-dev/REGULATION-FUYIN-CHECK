@@ -1639,31 +1639,32 @@
             filterData();
         }
 
+        let configuredUnitCount = 0;
+
         function updateSheetSelect() {
             const sheets = Array.from(new Set(fullData.map(d => d.sheet))).filter(s => s);
             const sheetSelect = document.getElementById('sheet-select');
             const uploadSelect = document.getElementById('upload-unit-select');
             
             const curVal = sheetSelect.value;
-            sheetSelect.innerHTML = `<option value="">所有單位 (全校 ${sheets.length} 個行政與學術系所)</option>`;
+            sheetSelect.innerHTML = '';
             if (uploadSelect) uploadSelect.innerHTML = '';
 
-            const subDesc = document.getElementById('stat-unit-subdesc');
-            if (subDesc) subDesc.innerText = `涵蓋全校 ${sheets.length} 個行政與學術系所單位`;
-
+            // 依輔英科技大學官方網站最新學術單位架構（https://www.fy.edu.tw/p/412-1032-8760.php?Lang=zh-tw）
+            // 另依需求將「高齡全程照顧人才培育中心」設為獨立單位
             const STRUCTURED_GROUPS = [
                 {
                     label: "🏛️ 行政單位 (一級處室、中心與專門委員會)",
                     items: [
                         { name: "董事會", matches: ["董事會"] },
-                        { name: "秘書室 (含校長室)", matches: ["秘書室", "校長室", "公共事務暨校友服務室"] },
+                        { name: "秘書室 (含校長室)", matches: ["秘書室", "校長室", "秘書處", "公共事務暨校友服務室"] },
                         { name: "教務處", matches: ["教務處"] },
                         { name: "學務處", matches: ["學務處", "學生事務處"] },
                         { name: "總務處", matches: ["總務處"] },
-                        { name: "研發與永續發展處", matches: ["研發與永續發展處", "研發處"] },
+                        { name: "研發與永續發展處", matches: ["研發與永續發展處", "研發處", "研究暨產學發展處"] },
                         { name: "國際暨兩岸事務處", matches: ["國際暨兩岸事務處", "國際處"] },
                         { name: "圖書暨資訊處", matches: ["圖書暨資訊處", "圖資處"] },
-                        { name: "體育暨健康促進中心", matches: ["體育暨健康促進中心", "健康暨體育發展處"] },
+                        { name: "體育暨健康促進中心", matches: ["體育暨健康促進中心", "健康與體育發展處", "健康暨體育發展處"] },
                         { name: "人事室", matches: ["人事室"] },
                         { name: "會計室", matches: ["會計室"] },
                         { name: "稽核室", matches: ["稽核室"] },
@@ -1678,70 +1679,103 @@
                     ]
                 },
                 {
-                    label: "🎓 學術單位 — 🩺 護理學院及對應專業系所",
+                    label: "🎓 學術單位 — 🩺 護理學院及所屬學系",
                     items: [
-                        { name: "護理學院 (院級規章)", matches: ["護理學院"] },
-                        { name: "└─ 護理系(所、科)", matches: ["護理系"] },
-                        { name: "└─ 學士後護理系", matches: ["學士後護理系"] },
-                        { name: "└─ 助產與婦嬰健康照護系", matches: ["助產與婦嬰健康照護系"] }
+                        { name: "護理學院 (院級規章)", defaultSheet: "護理學院", matches: ["護理學院"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 護理系暨碩士班", defaultSheet: "護理系(所、科)", matches: ["護理系(所、科)", "護理系暨碩士班", "護理系"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 學士後護理系", defaultSheet: "學士後護理系", matches: ["學士後護理系"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 健康事業管理系", defaultSheet: "健康事業管理系", matches: ["健康事業管理系"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 高齡及長期照護事業系暨碩士班", defaultSheet: "高齡及長期照護事業系", matches: ["高齡及長期照護事業系", "高齡及長期照護事業系暨碩士班"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 助產與婦嬰健康照護系 (歷史系所)", defaultSheet: "助產與婦嬰健康照護系", matches: ["助產與婦嬰健康照護系"], alwaysShow: true, useItemLabel: true }
                     ]
                 },
                 {
-                    label: "🎓 學術單位 — 🔬 醫學與健康學院及對應專業系所",
+                    label: "🎓 學術單位 — 🔬 醫學與健康學院及所屬學系",
                     items: [
-                        { name: "醫學與健康學院 (院級規章)", matches: ["醫學與健康學院"] },
-                        { name: "└─ 健康事業管理系", matches: ["健康事業管理系"] },
-                        { name: "└─ 高齡及長期照護事業系", matches: ["高齡及長期照護事業系"] },
-                        { name: "└─ 醫學檢驗生物技術系", matches: ["醫學檢驗生物技術系"] },
-                        { name: "└─ 物理治療系", matches: ["物理治療系"] },
-                        { name: "└─ 保健營養系", matches: ["保健營養系"] },
-                        { name: "└─ 健康美容系", matches: ["健康美容系"] }
+                        { name: "醫學與健康學院 (院級規章)", defaultSheet: "醫學與健康學院", matches: ["醫學與健康學院"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 醫學檢驗生物技術系暨碩士班", defaultSheet: "醫學檢驗生物技術系暨碩士班", matches: ["醫學檢驗生物技術系暨碩士班", "醫學檢驗生物技術系(科)", "醫學檢驗生物技術系"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 物理治療系", defaultSheet: "物理治療系", matches: ["物理治療系"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 保健營養系暨碩士班", defaultSheet: "保健營養系", matches: ["保健營養系", "保健營養系暨碩士班"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 健康美容系", defaultSheet: "健康美容系", matches: ["健康美容系"], alwaysShow: true, useItemLabel: true }
                     ]
                 },
                 {
-                    label: "🎓 學術單位 — 🌱 環境與生命學院及對應專業系所",
+                    label: "🎓 學術單位 — 🌱 環境與生命學院及所屬學系",
                     items: [
-                        { name: "環境與生命學院 (院級規章)", matches: ["環境與生命學院"] },
-                        { name: "└─ 環境工程與科學系(科)", matches: ["環境工程與科學系"] },
-                        { name: "└─ 職業安全衛生系", matches: ["職業安全衛生系"] },
-                        { name: "└─ 應用化學及材料科學系", matches: ["應用化學及材料科學系"] },
-                        { name: "└─ 生物科技與綠色產業系", matches: ["生物科技與綠色產業系", "生物科技系"] }
+                        { name: "環境與生命學院 (院級規章)", defaultSheet: "環境與生命學院", matches: ["環境與生命學院"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 環境工程與科學系暨碩士班", defaultSheet: "環境工程與科學系(科)", matches: ["環境工程與科學系(科)", "環境工程與科學系暨碩士班", "環境工程與科學系"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 職業安全衛生系", defaultSheet: "職業安全衛生系", matches: ["職業安全衛生系"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 應用化學及材料科學系", defaultSheet: "應用化學及材料科學系", matches: ["應用化學及材料科學系"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 生物科技與綠色產業系暨碩士班", defaultSheet: "生物科技與綠色產業系暨碩士班", matches: ["生物科技與綠色產業系暨碩士班", "生物科技與綠色產業系", "生物科技系"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 化學工程與生物科技系", defaultSheet: "化學工程與生物科技系", matches: ["化學工程與生物科技系"], alwaysShow: true, useItemLabel: true }
                     ]
                 },
                 {
-                    label: "🎓 學術單位 — 📊 人文與管理學院及對應專業系所",
+                    label: "🎓 學術單位 — 📊 人文與管理學院及所屬學系",
                     items: [
-                        { name: "人文與管理學院 (院級規章)", matches: ["人文與管理學院"] },
-                        { name: "└─ 休閒與遊憩事業管理系", matches: ["休閒與遊憩事業管理系"] },
-                        { name: "└─ 幼兒保育暨產業系", matches: ["幼兒保育暨產業系"] },
-                        { name: "└─ 應用外語系(科)", matches: ["應用外語系"] },
-                        { name: "└─ 資訊科技與管理系", matches: ["資訊科技與管理系"] }
+                        { name: "人文與管理學院 (院級規章)", defaultSheet: "人文與管理學院", matches: ["人文與管理學院"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 資訊科技與管理系", defaultSheet: "資訊科技與管理系", matches: ["資訊科技與管理系"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 休閒與遊憩事業管理系", defaultSheet: "休閒與遊憩事業管理系", matches: ["休閒與遊憩事業管理系"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 幼兒保育暨產業系暨碩士班", defaultSheet: "幼兒保育暨產業系", matches: ["幼兒保育暨產業系", "幼兒保育暨產業系暨碩士班"], alwaysShow: true, useItemLabel: true },
+                        { name: "└─ 應用外語系", defaultSheet: "應用外語系(科)", matches: ["應用外語系(科)", "應用外語系"], alwaysShow: true, useItemLabel: true }
+                    ]
+                },
+                {
+                    label: "🏫 獨立單位 — 🧡 高齡全程照顧人才培育中心",
+                    items: [
+                        { name: "高齡全程照顧人才培育中心", defaultSheet: "高齡全程照顧人才培育中心", matches: ["高齡全程照顧人才培育中心"], alwaysShow: true, useItemLabel: true }
                     ]
                 }
             ];
 
             const assigned = new Set();
+            let totalUnitOptions = 0;
+
+            const defaultOpt = document.createElement('option');
+            defaultOpt.value = '';
+            sheetSelect.appendChild(defaultOpt);
 
             STRUCTURED_GROUPS.forEach(g => {
                 const groupElements = [];
+                const uploadElements = [];
                 g.items.forEach(it => {
-                    const matchedSheets = sheets.filter(s => !assigned.has(s) && it.matches.some(m => s.includes(m) || m.includes(s)));
-                    matchedSheets.forEach(s => {
-                        assigned.add(s);
-                        const count = fullData.filter(d => d.sheet === s).length;
-                        
+                    const matchedSheets = sheets.filter(s => !assigned.has(s) && it.matches.includes(s));
+                    if (matchedSheets.length > 0) {
+                        matchedSheets.forEach(s => {
+                            assigned.add(s);
+                            const count = fullData.filter(d => d.sheet === s).length;
+                            const labelText = it.useItemLabel ? it.name : s;
+
+                            const opt = document.createElement('option');
+                            opt.value = s;
+                            opt.innerText = `${labelText} (${count} 案)`;
+                            groupElements.push(opt);
+                            totalUnitOptions++;
+
+                            if (uploadSelect) {
+                                const optUp = document.createElement('option');
+                                optUp.value = s;
+                                optUp.innerText = labelText.replace(/^└─\s*/, '');
+                                uploadElements.push(optUp);
+                            }
+                        });
+                    } else if (it.alwaysShow && it.defaultSheet) {
+                        const s = it.defaultSheet;
+                        const labelText = it.useItemLabel ? it.name : s;
+
                         const opt = document.createElement('option');
                         opt.value = s;
-                        opt.innerText = `${it.name.startsWith('└─') ? it.name : s} (${count} 案)`;
+                        opt.innerText = `${labelText} (0 案)`;
                         groupElements.push(opt);
+                        totalUnitOptions++;
 
                         if (uploadSelect) {
                             const optUp = document.createElement('option');
                             optUp.value = s;
-                            optUp.innerText = s;
-                            uploadSelect.appendChild(optUp);
+                            optUp.innerText = labelText.replace(/^└─\s*/, '');
+                            uploadElements.push(optUp);
                         }
-                    });
+                    }
                 });
 
                 if (groupElements.length > 0) {
@@ -1749,6 +1783,13 @@
                     optgroup.label = g.label;
                     groupElements.forEach(opt => optgroup.appendChild(opt));
                     sheetSelect.appendChild(optgroup);
+
+                    if (uploadSelect && uploadElements.length > 0) {
+                        const upGroup = document.createElement('optgroup');
+                        upGroup.label = g.label;
+                        uploadElements.forEach(optUp => upGroup.appendChild(optUp));
+                        uploadSelect.appendChild(upGroup);
+                    }
                 }
             });
 
@@ -1756,22 +1797,33 @@
             if (remaining.length > 0) {
                 const optgroupOther = document.createElement('optgroup');
                 optgroupOther.label = "🏢 其他學術與行政單位";
+                const upGroupOther = uploadSelect ? document.createElement('optgroup') : null;
+                if (upGroupOther) upGroupOther.label = "🏢 其他學術與行政單位";
+
                 remaining.forEach(s => {
                     const opt = document.createElement('option');
                     opt.value = s;
                     const count = fullData.filter(d => d.sheet === s).length;
                     opt.innerText = `${s} (${count} 案)`;
                     optgroupOther.appendChild(opt);
+                    totalUnitOptions++;
 
-                    if (uploadSelect) {
+                    if (upGroupOther) {
                         const optUp = document.createElement('option');
                         optUp.value = s;
                         optUp.innerText = s;
-                        uploadSelect.appendChild(optUp);
+                        upGroupOther.appendChild(optUp);
                     }
                 });
                 sheetSelect.appendChild(optgroupOther);
+                if (uploadSelect && upGroupOther) uploadSelect.appendChild(upGroupOther);
             }
+
+            configuredUnitCount = totalUnitOptions;
+            defaultOpt.innerText = `所有單位 (全校 ${totalUnitOptions} 個行政、學術與獨立單位)`;
+
+            const subDesc = document.getElementById('stat-unit-subdesc');
+            if (subDesc) subDesc.innerText = `涵蓋全校 ${totalUnitOptions} 個單位（已建檔 ${sheets.length} 個）`;
 
             sheetSelect.value = curVal;
         }
@@ -1788,7 +1840,10 @@
 
             document.getElementById('stat-total').innerText = total;
             const subDesc = document.getElementById('stat-unit-subdesc');
-            if (subDesc) subDesc.innerText = `涵蓋全校 ${sheetsCount} 個行政與學術系所單位`;
+            if (subDesc) {
+                const displayUnits = configuredUnitCount || sheetsCount;
+                subDesc.innerText = `涵蓋全校 ${displayUnits} 個單位（已建檔 ${sheetsCount} 個）`;
+            }
             document.getElementById('stat-pass-rate').innerText = total ? ((c3_pass / total) * 100).toFixed(1) + '%' : '0%';
             document.getElementById('stat-c3-pass').innerText = c3_pass;
             document.getElementById('stat-c3-fail').innerText = c3_fail;
@@ -1920,6 +1975,22 @@
             const tbody = document.getElementById('table-body');
             tbody.innerHTML = '';
             document.getElementById('result-count').innerText = `顯示 ${data.length} 筆項目`;
+
+            if (data.length === 0) {
+                const curSheet = document.getElementById('sheet-select').value;
+                const trEmpty = document.createElement('tr');
+                trEmpty.innerHTML = `
+                    <td colspan="13" style="text-align: center; padding: 36px 20px; color: var(--text-sub);">
+                        <div style="font-size: 1rem; margin-bottom: 10px;">
+                            <i class="fa-regular fa-folder-open" style="color: var(--accent-sky); margin-right: 6px;"></i>
+                            ${curSheet ? `「${curSheet}」目前尚無已建檔法規資料` : '查無符合條件的法規資料'}
+                        </div>
+                        ${curSheet ? `<button class="btn btn-primary" style="font-size: 0.85rem; padding: 6px 14px;" onclick="openUploadModal()"><i class="fa-solid fa-cloud-arrow-up"></i> 上傳法規至此單位</button>` : ''}
+                    </td>
+                `;
+                tbody.appendChild(trEmpty);
+                return;
+            }
 
             data.forEach(item => {
                 const tr = document.createElement('tr');

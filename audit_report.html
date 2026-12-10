@@ -700,46 +700,65 @@
                 </div>
 
                 <select id="unitFilter" class="unit-select" onchange="filterSummaryTable()">
-                    <option value="ALL">全部單位 (All 21 Units)</option>
-                    <option value="人事室">人事室</option>
-<option value="人文與管理學院">人文與管理學院</option>
-<option value="休閒與遊憩事業管理系">休閒與遊憩事業管理系</option>
-<option value="保健營養系">保健營養系</option>
-<option value="健康事業管理系">健康事業管理系</option>
-<option value="健康美容系">健康美容系</option>
-<option value="公共事務暨校友服務室">公共事務暨校友服務室</option>
-<option value="共同教育中心">共同教育中心</option>
-<option value="助產與婦嬰健康照護系">助產與婦嬰健康照護系</option>
-<option value="國際暨兩岸事務處">國際暨兩岸事務處</option>
-<option value="國際處">國際處</option>
-<option value="圖資處">圖資處</option>
-<option value="學務處">學務處</option>
-<option value="學士後護理系">學士後護理系</option>
-<option value="學術誠信與研究倫理委員會">學術誠信與研究倫理委員會</option>
-<option value="幼兒保育暨產業系">幼兒保育暨產業系</option>
-<option value="應用外語系(科)">應用外語系(科)</option>
-<option value="推廣教育中心">推廣教育中心</option>
-<option value="教務處">教務處</option>
-<option value="會計室">會計室</option>
-<option value="校務研究與永續發展中心">校務研究與永續發展中心</option>
-<option value="環境安全衛生中心">環境安全衛生中心</option>
-<option value="環境工程與科學系(科)">環境工程與科學系(科)</option>
-<option value="環境與生命學院">環境與生命學院</option>
-<option value="產學合作暨智財管理委員會">產學合作暨智財管理委員會</option>
-<option value="研發與永續發展處">研發與永續發展處</option>
-<option value="研發處">研發處</option>
-<option value="秘書室">秘書室</option>
-<option value="稽核室">稽核室</option>
-<option value="總務處">總務處</option>
-<option value="老化及疾病預防研究中心">老化及疾病預防研究中心</option>
-<option value="董事會">董事會</option>
-<option value="護理學院">護理學院</option>
-<option value="護理系(所、科)">護理系(所、科)</option>
-<option value="資訊科技與管理系">資訊科技與管理系</option>
-<option value="醫學與健康學院">醫學與健康學院</option>
-<option value="附設醫院與幼兒園">附設醫院與幼兒園</option>
-<option value="體育暨健康促進中心">體育暨健康促進中心</option>
-<option value="高齡及長期照護事業系">高齡及長期照護事業系</option>
+                    <option value="ALL">全部單位 (全校 46 個行政、學術與獨立單位)</option>
+                    <optgroup label="🏛️ 行政單位 (一級處室、中心與專門委員會)">
+<option value="董事會">董事會 (1 案)</option>
+<option value="公共事務暨校友服務室">公共事務暨校友服務室 (3 案)</option>
+<option value="秘書室">秘書室 (10 案)</option>
+<option value="教務處">教務處 (91 案)</option>
+<option value="學務處">學務處 (69 案)</option>
+<option value="總務處">總務處 (9 案)</option>
+<option value="研發與永續發展處">研發與永續發展處 (55 案)</option>
+<option value="研發處">研發處 (41 案)</option>
+<option value="國際暨兩岸事務處">國際暨兩岸事務處 (1 案)</option>
+<option value="國際處">國際處 (15 案)</option>
+<option value="圖資處">圖資處 (23 案)</option>
+<option value="體育暨健康促進中心">體育暨健康促進中心 (10 案)</option>
+<option value="人事室">人事室 (65 案)</option>
+<option value="會計室">會計室 (4 案)</option>
+<option value="稽核室">稽核室 (4 案)</option>
+<option value="推廣教育中心">推廣教育中心 (4 案)</option>
+<option value="環境安全衛生中心">環境安全衛生中心 (2 案)</option>
+<option value="老化及疾病預防研究中心">老化及疾病預防研究中心 (5 案)</option>
+<option value="校務研究與永續發展中心">校務研究與永續發展中心 (4 案)</option>
+<option value="共同教育中心">共同教育中心 (8 案)</option>
+<option value="產學合作暨智財管理委員會">產學合作暨智財管理委員會 (1 案)</option>
+<option value="學術誠信與研究倫理委員會">學術誠信與研究倫理委員會 (1 案)</option>
+<option value="附設醫院與幼兒園">附設醫院與幼兒園 (3 案)</option>
+</optgroup>
+<optgroup label="🎓 學術單位 — 🩺 護理學院及所屬學系">
+<option value="護理學院">護理學院 (院級規章) (19 案)</option>
+<option value="護理系(所、科)">└─ 護理系暨碩士班 (20 案)</option>
+<option value="學士後護理系">└─ 學士後護理系 (15 案)</option>
+<option value="健康事業管理系">└─ 健康事業管理系 (9 案)</option>
+<option value="高齡及長期照護事業系">└─ 高齡及長期照護事業系暨碩士班 (9 案)</option>
+<option value="助產與婦嬰健康照護系">└─ 助產與婦嬰健康照護系 (歷史系所) (17 案)</option>
+</optgroup>
+<optgroup label="🎓 學術單位 — 🔬 醫學與健康學院及所屬學系">
+<option value="醫學與健康學院">醫學與健康學院 (院級規章) (3 案)</option>
+<option value="醫學檢驗生物技術系暨碩士班">└─ 醫學檢驗生物技術系暨碩士班 (0 案)</option>
+<option value="物理治療系">└─ 物理治療系 (0 案)</option>
+<option value="保健營養系">└─ 保健營養系暨碩士班 (7 案)</option>
+<option value="健康美容系">└─ 健康美容系 (6 案)</option>
+</optgroup>
+<optgroup label="🎓 學術單位 — 🌱 環境與生命學院及所屬學系">
+<option value="環境與生命學院">環境與生命學院 (院級規章) (1 案)</option>
+<option value="環境工程與科學系(科)">└─ 環境工程與科學系暨碩士班 (4 案)</option>
+<option value="職業安全衛生系">└─ 職業安全衛生系 (0 案)</option>
+<option value="應用化學及材料科學系">└─ 應用化學及材料科學系 (0 案)</option>
+<option value="生物科技與綠色產業系暨碩士班">└─ 生物科技與綠色產業系暨碩士班 (0 案)</option>
+<option value="化學工程與生物科技系">└─ 化學工程與生物科技系 (0 案)</option>
+</optgroup>
+<optgroup label="🎓 學術單位 — 📊 人文與管理學院及所屬學系">
+<option value="人文與管理學院">人文與管理學院 (院級規章) (14 案)</option>
+<option value="資訊科技與管理系">└─ 資訊科技與管理系 (6 案)</option>
+<option value="休閒與遊憩事業管理系">└─ 休閒與遊憩事業管理系 (1 案)</option>
+<option value="幼兒保育暨產業系">└─ 幼兒保育暨產業系暨碩士班 (11 案)</option>
+<option value="應用外語系(科)">└─ 應用外語系 (4 案)</option>
+</optgroup>
+<optgroup label="🏫 獨立單位 — 🧡 高齡全程照顧人才培育中心">
+<option value="高齡全程照顧人才培育中心">高齡全程照顧人才培育中心 (0 案)</option>
+</optgroup>
                 </select>
 
                 <div class="filter-tags">
@@ -1335,46 +1354,65 @@ graph TD
                 </div>
 
                 <select id="hierUnitFilter" class="unit-select" onchange="filterHierarchyTable()">
-                    <option value="ALL">全部單位 (All 21 Units)</option>
-                    <option value="人事室">人事室</option>
-<option value="人文與管理學院">人文與管理學院</option>
-<option value="休閒與遊憩事業管理系">休閒與遊憩事業管理系</option>
-<option value="保健營養系">保健營養系</option>
-<option value="健康事業管理系">健康事業管理系</option>
-<option value="健康美容系">健康美容系</option>
-<option value="公共事務暨校友服務室">公共事務暨校友服務室</option>
-<option value="共同教育中心">共同教育中心</option>
-<option value="助產與婦嬰健康照護系">助產與婦嬰健康照護系</option>
-<option value="國際暨兩岸事務處">國際暨兩岸事務處</option>
-<option value="國際處">國際處</option>
-<option value="圖資處">圖資處</option>
-<option value="學務處">學務處</option>
-<option value="學士後護理系">學士後護理系</option>
-<option value="學術誠信與研究倫理委員會">學術誠信與研究倫理委員會</option>
-<option value="幼兒保育暨產業系">幼兒保育暨產業系</option>
-<option value="應用外語系(科)">應用外語系(科)</option>
-<option value="推廣教育中心">推廣教育中心</option>
-<option value="教務處">教務處</option>
-<option value="會計室">會計室</option>
-<option value="校務研究與永續發展中心">校務研究與永續發展中心</option>
-<option value="環境安全衛生中心">環境安全衛生中心</option>
-<option value="環境工程與科學系(科)">環境工程與科學系(科)</option>
-<option value="環境與生命學院">環境與生命學院</option>
-<option value="產學合作暨智財管理委員會">產學合作暨智財管理委員會</option>
-<option value="研發與永續發展處">研發與永續發展處</option>
-<option value="研發處">研發處</option>
-<option value="秘書室">秘書室</option>
-<option value="稽核室">稽核室</option>
-<option value="總務處">總務處</option>
-<option value="老化及疾病預防研究中心">老化及疾病預防研究中心</option>
-<option value="董事會">董事會</option>
-<option value="護理學院">護理學院</option>
-<option value="護理系(所、科)">護理系(所、科)</option>
-<option value="資訊科技與管理系">資訊科技與管理系</option>
-<option value="醫學與健康學院">醫學與健康學院</option>
-<option value="附設醫院與幼兒園">附設醫院與幼兒園</option>
-<option value="體育暨健康促進中心">體育暨健康促進中心</option>
-<option value="高齡及長期照護事業系">高齡及長期照護事業系</option>
+                    <option value="ALL">全部單位 (全校 46 個行政、學術與獨立單位)</option>
+                    <optgroup label="🏛️ 行政單位 (一級處室、中心與專門委員會)">
+<option value="董事會">董事會 (1 案)</option>
+<option value="公共事務暨校友服務室">公共事務暨校友服務室 (3 案)</option>
+<option value="秘書室">秘書室 (10 案)</option>
+<option value="教務處">教務處 (91 案)</option>
+<option value="學務處">學務處 (69 案)</option>
+<option value="總務處">總務處 (9 案)</option>
+<option value="研發與永續發展處">研發與永續發展處 (55 案)</option>
+<option value="研發處">研發處 (41 案)</option>
+<option value="國際暨兩岸事務處">國際暨兩岸事務處 (1 案)</option>
+<option value="國際處">國際處 (15 案)</option>
+<option value="圖資處">圖資處 (23 案)</option>
+<option value="體育暨健康促進中心">體育暨健康促進中心 (10 案)</option>
+<option value="人事室">人事室 (65 案)</option>
+<option value="會計室">會計室 (4 案)</option>
+<option value="稽核室">稽核室 (4 案)</option>
+<option value="推廣教育中心">推廣教育中心 (4 案)</option>
+<option value="環境安全衛生中心">環境安全衛生中心 (2 案)</option>
+<option value="老化及疾病預防研究中心">老化及疾病預防研究中心 (5 案)</option>
+<option value="校務研究與永續發展中心">校務研究與永續發展中心 (4 案)</option>
+<option value="共同教育中心">共同教育中心 (8 案)</option>
+<option value="產學合作暨智財管理委員會">產學合作暨智財管理委員會 (1 案)</option>
+<option value="學術誠信與研究倫理委員會">學術誠信與研究倫理委員會 (1 案)</option>
+<option value="附設醫院與幼兒園">附設醫院與幼兒園 (3 案)</option>
+</optgroup>
+<optgroup label="🎓 學術單位 — 🩺 護理學院及所屬學系">
+<option value="護理學院">護理學院 (院級規章) (19 案)</option>
+<option value="護理系(所、科)">└─ 護理系暨碩士班 (20 案)</option>
+<option value="學士後護理系">└─ 學士後護理系 (15 案)</option>
+<option value="健康事業管理系">└─ 健康事業管理系 (9 案)</option>
+<option value="高齡及長期照護事業系">└─ 高齡及長期照護事業系暨碩士班 (9 案)</option>
+<option value="助產與婦嬰健康照護系">└─ 助產與婦嬰健康照護系 (歷史系所) (17 案)</option>
+</optgroup>
+<optgroup label="🎓 學術單位 — 🔬 醫學與健康學院及所屬學系">
+<option value="醫學與健康學院">醫學與健康學院 (院級規章) (3 案)</option>
+<option value="醫學檢驗生物技術系暨碩士班">└─ 醫學檢驗生物技術系暨碩士班 (0 案)</option>
+<option value="物理治療系">└─ 物理治療系 (0 案)</option>
+<option value="保健營養系">└─ 保健營養系暨碩士班 (7 案)</option>
+<option value="健康美容系">└─ 健康美容系 (6 案)</option>
+</optgroup>
+<optgroup label="🎓 學術單位 — 🌱 環境與生命學院及所屬學系">
+<option value="環境與生命學院">環境與生命學院 (院級規章) (1 案)</option>
+<option value="環境工程與科學系(科)">└─ 環境工程與科學系暨碩士班 (4 案)</option>
+<option value="職業安全衛生系">└─ 職業安全衛生系 (0 案)</option>
+<option value="應用化學及材料科學系">└─ 應用化學及材料科學系 (0 案)</option>
+<option value="生物科技與綠色產業系暨碩士班">└─ 生物科技與綠色產業系暨碩士班 (0 案)</option>
+<option value="化學工程與生物科技系">└─ 化學工程與生物科技系 (0 案)</option>
+</optgroup>
+<optgroup label="🎓 學術單位 — 📊 人文與管理學院及所屬學系">
+<option value="人文與管理學院">人文與管理學院 (院級規章) (14 案)</option>
+<option value="資訊科技與管理系">└─ 資訊科技與管理系 (6 案)</option>
+<option value="休閒與遊憩事業管理系">└─ 休閒與遊憩事業管理系 (1 案)</option>
+<option value="幼兒保育暨產業系">└─ 幼兒保育暨產業系暨碩士班 (11 案)</option>
+<option value="應用外語系(科)">└─ 應用外語系 (4 案)</option>
+</optgroup>
+<optgroup label="🏫 獨立單位 — 🧡 高齡全程照顧人才培育中心">
+<option value="高齡全程照顧人才培育中心">高齡全程照顧人才培育中心 (0 案)</option>
+</optgroup>
                 </select>
 
                 <div class="filter-tags">
