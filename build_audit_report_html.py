@@ -188,7 +188,7 @@ STRUCTURED_REPORT_GROUPS = [
         ("教務處", ["教務處"], None, False, False),
         ("學務處", ["學務處", "學生事務處"], None, False, False),
         ("總務處", ["總務處"], None, False, False),
-        ("研發與永續發展處", ["研發與永續發展處", "研發處", "研究暨產學發展處"], None, False, False),
+        ("研發與永續發展處", ["研發與永續發展處"], "研發與永續發展處", True, True),
         ("國際暨兩岸事務處", ["國際暨兩岸事務處", "國際處"], None, False, False),
         ("圖書暨資訊處", ["圖書暨資訊處", "圖資處"], None, False, False),
         ("體育暨健康促進中心", ["體育暨健康促進中心", "健康與體育發展處", "健康暨體育發展處"], None, False, False),

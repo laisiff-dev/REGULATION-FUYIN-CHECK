@@ -94,9 +94,7 @@
     "category": "行政單位",
     "role": "unit",
     "allowed_sheets": [
-      "研發與永續發展處",
-      "研發處",
-      "研究暨產學發展處"
+      "研發與永續發展處"
     ],
     "password_hash": "878cba5908dd30f2c8dd511a8bf8aae23031ab9ca672cc6a87d7091c07f243e0",
     "active": true,
