@@ -20,6 +20,12 @@ from revision_engine import (
     compare_regulations,
     export_revision_docx_bytes,
 )
+from pdf_export import (
+    build_original_pdf_bytes,
+    build_marked_revision_pdf_bytes,
+    build_comparison_pdf_bytes,
+    build_final_confirmed_pdf_bytes,
+)
 
 app = Flask(__name__)
 app.secret_key = os.environ.get('FY_SECRET_KEY', 'fyu-regulation-check-115-secret-key')
@@ -445,6 +451,7 @@ def api_export_revision_docx():
         doc_title = payload.get('doc_title', '法規')
         rows = payload.get('rows', [])
         only_changed = bool(payload.get('only_changed', True))
+        show_diff_colors = bool(payload.get('show_diff_colors', False))
 
         if not rows:
             return jsonify({'status': 'error', 'message': '無可匯出的條文資料'}), 400
@@ -453,7 +460,8 @@ def api_export_revision_docx():
             doc_title=doc_title,
             rows=rows,
             only_changed=only_changed,
-            clean_mode=True,
+            clean_mode=not show_diff_colors,
+            show_diff_colors=show_diff_colors,
         )
         safe_title = ''.join(ch for ch in doc_title if ch not in '\\/:*?"<>|')[:40] or '法規'
         return send_file(
@@ -524,6 +532,91 @@ def api_export_draft_docx():
         )
     except Exception as e:
         return jsonify({'status': 'error', 'message': f'修正草案 Word 匯出失敗：{str(e)}'}), 500
+
+
+@app.route('/api/word-to-pdf', methods=['POST'])
+@login_required
+def api_word_to_pdf():
+    """① 將匯入之 Word 轉換成原法律 PDF。"""
+    try:
+        source_filename = ''
+        if request.content_type and 'multipart/form-data' in request.content_type:
+            f = request.files.get('file')
+            if not f or not f.filename:
+                return jsonify({'status': 'error', 'message': '請上傳 Word 檔案'}), 400
+            parsed = parse_uploaded_bytes(f.filename, f.read())
+            original_text = parsed['text']
+            source_filename = f.filename
+            lines = [ln.strip() for ln in original_text.splitlines() if ln.strip()]
+            doc_title = request.form.get('doc_title') or (lines[0] if lines else os.path.splitext(f.filename)[0])
+        else:
+            payload = request.get_json(silent=True) or {}
+            original_text = (payload.get('original_text') or '').strip()
+            doc_title = (payload.get('doc_title') or '原法律全文').strip()
+            source_filename = payload.get('source_filename', '')
+
+        if not original_text.strip():
+            return jsonify({'status': 'error', 'message': '無可轉換之原法律文字內容'}), 400
+
+        pdf_bytes = build_original_pdf_bytes(doc_title, original_text, source_filename)
+        safe_title = ''.join(ch for ch in doc_title if ch not in '\\/:*?"<>|')[:40] or '原法律'
+        return send_file(io.BytesIO(pdf_bytes), mimetype='application/pdf', as_attachment=True, download_name=f'{safe_title}_01_原法律.pdf')
+    except Exception as e:
+        return jsonify({'status': 'error', 'message': f'Word 轉 PDF 失敗：{str(e)}'}), 500
+
+
+@app.route('/api/export-marked-pdf', methods=['POST'])
+@login_required
+def api_export_marked_pdf():
+    """② 依規則產出修正標記版 PDF（以紅字刪除線＋藍字底色標示修正處）。"""
+    try:
+        payload = request.get_json(silent=True) or {}
+        doc_title = (payload.get('doc_title') or '法規修正標記版').strip()
+        rows = payload.get('rows', [])
+        issues = payload.get('issues', [])
+        if not rows:
+            return jsonify({'status': 'error', 'message': '請先執行比對以產生修正資料'}), 400
+        pdf_bytes = build_marked_revision_pdf_bytes(doc_title, rows, issues)
+        safe_title = ''.join(ch for ch in doc_title if ch not in '\\/:*?"<>|')[:40] or '法規'
+        return send_file(io.BytesIO(pdf_bytes), mimetype='application/pdf', as_attachment=True, download_name=f'{safe_title}_02_依規則修正標記版(含紅線顏色).pdf')
+    except Exception as e:
+        return jsonify({'status': 'error', 'message': f'修正標記版 PDF 產製失敗：{str(e)}'}), 500
+
+
+@app.route('/api/export-comparison-pdf', methods=['POST'])
+@login_required
+def api_export_comparison_pdf():
+    """③ 產出修正前後對照表 PDF（橫式 A4，可選含紅字刪除線／藍字顏色標示）。"""
+    try:
+        payload = request.get_json(silent=True) or {}
+        doc_title = (payload.get('doc_title') or '法規').strip()
+        rows = payload.get('rows', [])
+        only_changed = bool(payload.get('only_changed', True))
+        show_diff_colors = bool(payload.get('show_diff_colors', True))
+        if not rows:
+            return jsonify({'status': 'error', 'message': '無可匯出的對照表資料'}), 400
+        pdf_bytes = build_comparison_pdf_bytes(doc_title, rows, only_changed=only_changed, show_diff_colors=show_diff_colors)
+        safe_title = ''.join(ch for ch in doc_title if ch not in '\\/:*?"<>|')[:40] or '法規'
+        return send_file(io.BytesIO(pdf_bytes), mimetype='application/pdf', as_attachment=True, download_name=f'{safe_title}_03_修正前後對照表.pdf')
+    except Exception as e:
+        return jsonify({'status': 'error', 'message': f'對照表 PDF 產製失敗：{str(e)}'}), 500
+
+
+@app.route('/api/export-final-pdf', methods=['POST'])
+@login_required
+def api_export_final_pdf():
+    """④ 產出最後法律確認版 PDF（純黑標楷體定稿，無顏色無刪除線，符合 C3 潔淨規範）。"""
+    try:
+        payload = request.get_json(silent=True) or {}
+        doc_title = (payload.get('doc_title') or '法規確認版').strip()
+        final_text = (payload.get('final_text') or '').strip()
+        if not final_text:
+            return jsonify({'status': 'error', 'message': '無可匯出的最後確認版條文'}), 400
+        pdf_bytes = build_final_confirmed_pdf_bytes(doc_title, final_text)
+        safe_title = ''.join(ch for ch in doc_title if ch not in '\\/:*?"<>|')[:40] or '法規'
+        return send_file(io.BytesIO(pdf_bytes), mimetype='application/pdf', as_attachment=True, download_name=f'{safe_title}_04_最後法律確認版(定稿).pdf')
+    except Exception as e:
+        return jsonify({'status': 'error', 'message': f'最後確認版 PDF 產製失敗：{str(e)}'}), 500
 
 
 @app.route('/api/demo-video', methods=['GET'])

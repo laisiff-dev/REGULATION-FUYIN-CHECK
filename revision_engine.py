@@ -656,8 +656,9 @@ def export_revision_docx_bytes(
     rows: List[Dict],
     only_changed: bool = True,
     clean_mode: bool = True,
+    show_diff_colors: bool = False,
 ) -> bytes:
-    """產出標準行政會議規格之橫式 A4《修正條文對照表》Word (.docx) 檔案。"""
+    """產出標準行政會議規格之橫式 A4《修正條文對照表》Word (.docx) 檔案（可選純黑定稿或顏色刪除線標記）。"""
     document = docx.Document()
 
     # 橫式 A4 版面
@@ -679,7 +680,12 @@ def export_revision_docx_bytes(
     p_sub = document.add_paragraph()
     p_sub.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     p_sub.paragraph_format.space_after = Pt(10)
-    r_sub = p_sub.add_run("輔英科技大學 AI 法規檢核系統自動產出（符合 115 學年度行政會議提案定稿格式）")
+    sub_txt = (
+        "輔英科技大學 AI 法規檢核系統自動產出（含紅字刪除線／藍字標示差異版本）"
+        if show_diff_colors
+        else "輔英科技大學 AI 法規檢核系統自動產出（符合 115 學年度行政會議提案定稿格式）"
+    )
+    r_sub = p_sub.add_run(sub_txt)
     _apply_font(r_sub, size_pt=10, bold=False, color_rgb=(100, 116, 139))
 
     target_rows = [r for r in rows if (not only_changed or r.get("status") != "unchanged")]
@@ -726,6 +732,26 @@ def export_revision_docx_bytes(
             p = cell.paragraphs[0]
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER if i == 0 else WD_ALIGN_PARAGRAPH.LEFT
             p.paragraph_format.line_spacing = 1.25
+
+            if show_diff_colors and i in (1, 2):
+                segs = row_data.get("new_segs" if i == 1 else "old_segs") or []
+                if segs:
+                    for seg in segs:
+                        seg_txt = seg.get("text", "")
+                        if not seg_txt:
+                            continue
+                        run = p.add_run(seg_txt)
+                        t = seg.get("type")
+                        if t == "del":
+                            _apply_font(run, size_pt=11.5, bold=False, color_rgb=(220, 38, 38))
+                            run.font.strike = True
+                        elif t == "add":
+                            _apply_font(run, size_pt=11.5, bold=True, color_rgb=(3, 105, 161))
+                            run.underline = True
+                        else:
+                            _apply_font(run, size_pt=11.5, bold=False, color_rgb=(0, 0, 0))
+                    continue
+
             r = p.add_run(val)
             # clean_mode=True 確保完全純黑無底線無雜色，符合定稿規範
             _apply_font(r, size_pt=11.5, bold=(i == 0), color_rgb=(0, 0, 0) if clean_mode else (30, 41, 59))

@@ -12,6 +12,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     
     <style>
         :root {
@@ -1420,8 +1421,8 @@
                 <button class="btn btn-sky" onclick="openDemoVideoModal()" title="播放 Demo 1 操作說明短片（備援預錄影片）">
                     <i class="fa-solid fa-circle-play"></i> 操作說明短片
                 </button>
-                <a href="法規檢核條件欄位說明.html" class="btn btn-sky" target="_blank" title="開啟 C1~C5 條件雙維度判讀意義說明手冊">
-                    <i class="fa-solid fa-circle-question"></i> C1~C5 欄位意義手冊
+                <a href="法規檢核條件欄位說明.html" class="btn btn-sky" target="_blank" title="開啟 C1~C6 原規與 R1~R4 法制作業新規完整欄位手冊">
+                    <i class="fa-solid fa-circle-question"></i> C1~C6 與 R1~R4 欄位手冊
                 </a>
                 <a href="audit_report.html" class="btn btn-primary" title="檢視全校法規拓撲圖與綜合檢核儀表板">
                     <i class="fa-solid fa-chart-pie"></i> 查看綜合檢核報告
@@ -1667,7 +1668,12 @@
                     <div class="rev-pane">
                         <div class="rev-pane-head">
                             <span style="font-weight: 700; color: #cbd5e1;"><i class="fa-solid fa-file-lines"></i> 原法律（現行條文／舊版）</span>
-                            <span id="rev-old-badge" style="font-size: 0.78rem; color: var(--text-sub);">尚未選取檔案</span>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <span id="rev-old-badge" style="font-size: 0.78rem; color: var(--text-sub);">尚未選取檔案</span>
+                                <button type="button" class="btn btn-secondary" style="padding:3px 9px; font-size:0.74rem;" onclick="exportOriginalAsPdf()" title="將左側匯入之 Word 立即轉換為原法律 PDF 下載">
+                                    <i class="fa-solid fa-file-pdf" style="color:#fb7185;"></i> 轉存原法律 PDF
+                                </button>
+                            </div>
                         </div>
                         <div class="rev-dropzone" id="rev-dz-old" onclick="document.getElementById('rev-file-old').click()">
                             <i class="fa-solid fa-cloud-arrow-up" style="font-size: 1.5rem; color: #94a3b8; margin-bottom: 6px;"></i>
@@ -1723,25 +1729,101 @@
                         <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: #cbd5e1; cursor: pointer;">
                             <input type="checkbox" id="rev-only-changed" checked onchange="renderRevisionTable()"> 只顯示異動條文
                         </label>
+                        <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: #fde68a; cursor: pointer;">
+                            <input type="checkbox" id="rev-export-colors" checked> 對照表標示顏色與刪除線
+                        </label>
                         <button class="btn btn-sky" onclick="exportRevisionBundleJSON()" title="匯出完整修正資料檔（含原法律、修正草案、說明欄與檢核狀態），可供日後再匯入編修或產生新一輪對照表">
                             <i class="fa-solid fa-download"></i> 匯出修正資料 (.json)
                         </button>
-                        <button class="btn btn-purple" onclick="exportCleanDraftWord()" title="匯出純黑標楷體無雜色之「修正草案」Word 檔，作為定稿或下一輪比對原檔">
-                            <i class="fa-solid fa-file-lines"></i> 匯出修正草案 (.docx)
-                        </button>
-                        <button class="btn btn-primary" onclick="exportRevisionWord()">
-                            <i class="fa-solid fa-file-word"></i> 匯出修正對照表 (.docx)
-                        </button>
                         <button class="btn btn-amber" onclick="promoteDraftToNextRound()" title="將本輪修正草案直接帶入左側「原法律」，立刻開始下一輪修訂並產生全新對照表">
                             <i class="fa-solid fa-forward"></i> 以草案推進下一輪比對
-                        </button>
-                        <button class="btn btn-secondary" onclick="printRevisionTable()">
-                            <i class="fa-solid fa-print"></i> 列印／PDF
                         </button>
                         <button class="btn btn-emerald" onclick="syncRevisionToDashboard()">
                             <i class="fa-solid fa-arrows-rotate"></i> 同步回寫清冊
                         </button>
                     </div>
+                </div>
+
+                <!-- 4-Document Delivery Center: Word->PDF, Marked-up PDF (Color+Strikethrough), Comparison (PDF/Word), Final Confirmed (PDF/Word) -->
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:18px;">
+                    <div style="background:rgba(19,31,55,0.85); border:1px solid rgba(148,163,184,0.22); border-radius:12px; padding:14px;">
+                        <div style="font-weight:700; color:#f8fafc; font-size:0.9rem; margin-bottom:4px;">
+                            <i class="fa-solid fa-file-pdf" style="color:#94a3b8;"></i> ① 原法律 PDF（Word 轉 PDF）
+                        </div>
+                        <div style="font-size:0.76rem; color:var(--text-sub); margin-bottom:10px;">
+                            將匯入之 Word 原檔完整轉換為標準標楷體原法律 PDF 基準檔
+                        </div>
+                        <button class="btn btn-secondary" style="width:100%; justify-content:center; padding:7px 10px; font-size:0.8rem;" onclick="exportOriginalAsPdf()">
+                            <i class="fa-solid fa-file-pdf" style="color:#fb7185;"></i> 轉換並下載原法律 PDF
+                        </button>
+                    </div>
+
+                    <div style="background:rgba(19,31,55,0.85); border:1px solid rgba(244,63,94,0.35); border-radius:12px; padding:14px;">
+                        <div style="font-weight:700; color:#fda4af; font-size:0.9rem; margin-bottom:4px;">
+                            <i class="fa-solid fa-highlighter" style="color:#fb7185;"></i> ② 依規則修正標記版 PDF
+                        </div>
+                        <div style="font-size:0.76rem; color:var(--text-sub); margin-bottom:10px;">
+                            以<span style="color:#fb7185;text-decoration:line-through;">紅字刪除線</span>＋<span style="color:#38bdf8;font-weight:700;">藍字底色</span>逐條標示規則修正處
+                        </div>
+                        <div style="display:flex; gap:6px;">
+                            <button class="btn btn-secondary" style="flex:1; justify-content:center; padding:7px 8px; font-size:0.78rem;" onclick="toggleMarkedPreview()">
+                                <i class="fa-solid fa-eye"></i> 線上預覽
+                            </button>
+                            <button class="btn btn-danger" style="flex:1.4; justify-content:center; padding:7px 8px; font-size:0.78rem;" onclick="exportMarkedRevisionPdf()">
+                                <i class="fa-solid fa-file-pdf"></i> 下載紅線標記 PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="background:rgba(19,31,55,0.85); border:1px solid rgba(56,189,248,0.32); border-radius:12px; padding:14px;">
+                        <div style="font-weight:700; color:#7dd3fc; font-size:0.9rem; margin-bottom:4px;">
+                            <i class="fa-solid fa-table-columns" style="color:#38bdf8;"></i> ③ 修正前後對照表（橫式 A4）
+                        </div>
+                        <div style="font-size:0.76rem; color:var(--text-sub); margin-bottom:10px;">
+                            條次｜修正條文｜現行條文｜說明（可選 PDF 或 WORD）
+                        </div>
+                        <div style="display:flex; gap:6px;">
+                            <button class="btn btn-sky" style="flex:1; justify-content:center; padding:7px 8px; font-size:0.78rem;" onclick="exportComparisonPdf()">
+                                <i class="fa-solid fa-file-pdf"></i> 輸出 PDF
+                            </button>
+                            <button class="btn btn-primary" style="flex:1; justify-content:center; padding:7px 8px; font-size:0.78rem;" onclick="exportRevisionWord()">
+                                <i class="fa-solid fa-file-word"></i> 輸出 WORD
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="background:rgba(19,31,55,0.85); border:1px solid rgba(16,185,129,0.35); border-radius:12px; padding:14px;">
+                        <div style="font-weight:700; color:#6ee7b7; font-size:0.9rem; margin-bottom:4px;">
+                            <i class="fa-solid fa-file-circle-check" style="color:#10b981;"></i> ④ 最後法律確認版（純淨定稿）
+                        </div>
+                        <div style="font-size:0.76rem; color:var(--text-sub); margin-bottom:10px;">
+                            純黑標楷體、無顏色無刪除線（C3 完全合規，可選 PDF 或 WORD）
+                        </div>
+                        <div style="display:flex; gap:6px;">
+                            <button class="btn btn-emerald" style="flex:1; justify-content:center; padding:7px 8px; font-size:0.78rem;" onclick="exportFinalConfirmedPdf()">
+                                <i class="fa-solid fa-file-pdf"></i> 輸出 PDF
+                            </button>
+                            <button class="btn btn-purple" style="flex:1; justify-content:center; padding:7px 8px; font-size:0.78rem;" onclick="exportCleanDraftWord()">
+                                <i class="fa-solid fa-file-word"></i> 輸出 WORD
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expandable Live Preview of Marked-up Revision (Red Strikethrough + Blue Color) -->
+                <div id="rev-marked-preview-card" style="display:none; background:#ffffff; color:#000000; border-radius:12px; padding:24px 28px; margin-bottom:18px; box-shadow:0 12px 32px rgba(0,0,0,0.45); font-family:'DFKai-SB','標楷體','Noto Serif TC',serif;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #cbd5e1; padding-bottom:10px; margin-bottom:14px; font-family:'Noto Sans TC',sans-serif;">
+                        <div style="font-weight:700; color:#0f172a; font-size:0.95rem;">
+                            <i class="fa-solid fa-highlighter" style="color:#dc2626;"></i> 依規則修正標記版預覽（<span style="color:#dc2626;text-decoration:line-through;background:#fee2e2;padding:0 4px;">紅字刪除線</span> ＝刪除原文 ／ <span style="color:#0369a1;font-weight:700;background:#e0f2fe;border-bottom:1.5px solid #0284c7;padding:0 4px;">藍字粗體底線</span> ＝修正新增處）
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <button class="btn btn-danger" style="padding:5px 12px; font-size:0.78rem;" onclick="exportMarkedRevisionPdf()">
+                                <i class="fa-solid fa-file-pdf"></i> 下載此標記版 PDF
+                            </button>
+                            <button class="btn btn-secondary" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleMarkedPreview()">收合預覽</button>
+                        </div>
+                    </div>
+                    <div id="rev-marked-preview-body" style="line-height:1.8; font-size:15px;"></div>
                 </div>
 
                 <!-- Split View: Left Comparison Table + Right AI Diagnostics -->
@@ -4097,6 +4179,8 @@
             if (shown === 0) {
                 tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:30px;color:var(--text-sub);">兩份檔案條文內容完全一致，無文字異動（可取消勾選「只顯示異動條文」檢視全文）。</td></tr>`;
             }
+            const mkCard = document.getElementById('rev-marked-preview-card');
+            if (mkCard && mkCard.style.display !== 'none') renderMarkedPreview();
         }
 
         function recalcRevisionScore() {
@@ -4549,13 +4633,318 @@
             showToast(`已推進至第 ${revisionRoundNumber} 輪修訂！左側已更新為上輪定稿草案，請於右側編修以產生全新對照表。`);
         }
 
+        /* ==================== Word 轉 PDF / 紅線顏色標記版 PDF / 對照表與最後確認版 (PDF 或 Word) ==================== */
+        function buildMergedMarkedHtml(oldSegs, newSegs) {
+            const oList = oldSegs || [];
+            const nList = newSegs || [];
+            let oi = 0, ni = 0;
+            const out = [];
+            while (oi < oList.length || ni < nList.length) {
+                if (oi < oList.length && oList[oi].type === 'del') {
+                    out.push(`<span style="color:#dc2626;text-decoration:line-through;background:#fee2e2;padding:0 2px;">${escapeHtml(oList[oi].text).replace(/\n/g,'<br>')}</span>`);
+                    oi++;
+                } else if (ni < nList.length && nList[ni].type === 'add') {
+                    out.push(`<span style="color:#0369a1;font-weight:700;background:#e0f2fe;border-bottom:1.5px solid #0284c7;padding:0 2px;">${escapeHtml(nList[ni].text).replace(/\n/g,'<br>')}</span>`);
+                    ni++;
+                } else if (oi < oList.length && ni < nList.length) {
+                    out.push(escapeHtml(nList[ni].text).replace(/\n/g,'<br>'));
+                    oi++; ni++;
+                } else if (oi < oList.length) {
+                    const seg = oList[oi++];
+                    const t = escapeHtml(seg.text).replace(/\n/g,'<br>');
+                    out.push(seg.type === 'del' ? `<span style="color:#dc2626;text-decoration:line-through;background:#fee2e2;padding:0 2px;">${t}</span>` : t);
+                } else {
+                    const seg = nList[ni++];
+                    const t = escapeHtml(seg.text).replace(/\n/g,'<br>');
+                    out.push(seg.type === 'add' ? `<span style="color:#0369a1;font-weight:700;background:#e0f2fe;border-bottom:1.5px solid #0284c7;padding:0 2px;">${t}</span>` : t);
+                }
+            }
+            return out.join('');
+        }
+
+        function buildMarkedDocumentInnerHtml(res) {
+            const blocks = (res.rows || []).map(r => {
+                if (r.status === 'unchanged') {
+                    return `<div style="margin-bottom:10px;color:#000;">${escapeHtml(r.new_text || r.old_text || '').replace(/\n/g,'<br>')}</div>`;
+                }
+                if (r.status === 'deleted') {
+                    return `<div style="margin-bottom:12px;">
+                        <span style="color:#dc2626;text-decoration:line-through;background:#fee2e2;padding:0 2px;">${escapeHtml(r.old_text || '').replace(/\n/g,'<br>')}</span>
+                        <div style="margin-top:4px;margin-left:16px;padding:4px 8px;font-size:12px;color:#334155;background:#f1f5f9;border-left:3px solid #dc2626;">【刪除說明】${escapeHtml(r.explanation || '')}</div>
+                    </div>`;
+                }
+                if (r.status === 'added') {
+                    return `<div style="margin-bottom:12px;">
+                        <span style="color:#0369a1;font-weight:700;background:#e0f2fe;border-bottom:1.5px solid #0284c7;padding:0 2px;">${escapeHtml(r.new_text || '').replace(/\n/g,'<br>')}</span>
+                        <div style="margin-top:4px;margin-left:16px;padding:4px 8px;font-size:12px;color:#334155;background:#f1f5f9;border-left:3px solid #0284c7;">【新增說明】${escapeHtml(r.explanation || '')}</div>
+                    </div>`;
+                }
+                const merged = buildMergedMarkedHtml(r.old_segs, r.new_segs);
+                return `<div style="margin-bottom:12px;">
+                    <div>${merged}</div>
+                    <div style="margin-top:4px;margin-left:16px;padding:4px 8px;font-size:12px;color:#334155;background:#f1f5f9;border-left:3px solid #0284c7;">【修正說明】${escapeHtml(r.explanation || '')}</div>
+                </div>`;
+            }).join('');
+
+            const issueBlock = (res.issues && res.issues.length)
+                ? `<div style="margin-top:16px;padding:10px 12px;border:1px solid #cbd5e1;background:#fffbeb;font-size:12px;line-height:1.6;">
+                    <div style="font-weight:700;color:#92400e;margin-bottom:4px;">規則檢核與提案前置摘要（原規 C1～C6 ＋ 法制作業新規 R1～R4）</div>
+                    <ol style="margin:0;padding-left:18px;color:#1e293b;">${res.issues.map(i => `<li><b>${escapeHtml(i.badge)}</b>（${escapeHtml(i.article_label)}）：${escapeHtml(i.summary)} → ${escapeHtml(i.suggestion)}</li>`).join('')}</ol>
+                   </div>`
+                : '';
+
+            return `
+                <h2 style="text-align:center;font-size:20px;margin:0 0 6px 0;color:#000;">${escapeHtml(res.doc_title)}（依規則修正標記版）</h2>
+                <div style="text-align:right;font-size:11px;color:#475569;border-bottom:1px solid #cbd5e1;padding-bottom:6px;margin-bottom:12px;">輔英科技大學法規檢核系統自動產出 — 修正處以顏色及刪除線標示</div>
+                <div style="background:#f8fafc;border:1px solid #94a3b8;padding:8px 10px;margin-bottom:14px;font-size:12px;color:#1e293b;">
+                    <b>標示圖例：</b>
+                    <span style="color:#dc2626;text-decoration:line-through;background:#fee2e2;padding:0 3px;">紅字刪除線</span> 刪除之原法律文字 ／
+                    <span style="color:#0369a1;font-weight:700;background:#e0f2fe;border-bottom:1.5px solid #0284c7;padding:0 3px;">藍字粗體底線</span> 依規則修正或新增文字
+                </div>
+                ${blocks}
+                ${issueBlock}
+            `;
+        }
+
+        function renderMarkedPreview() {
+            const body = document.getElementById('rev-marked-preview-body');
+            if (!body || !revState.result) return;
+            body.innerHTML = buildMarkedDocumentInnerHtml(revState.result);
+        }
+
+        function toggleMarkedPreview() {
+            const card = document.getElementById('rev-marked-preview-card');
+            if (!card) return;
+            if (!revState.result) {
+                showToast('請先產生修正草案並執行比對！', 'warn');
+                return;
+            }
+            const show = card.style.display === 'none';
+            card.style.display = show ? 'block' : 'none';
+            if (show) {
+                renderMarkedPreview();
+                card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        async function downloadBlobResponse(resp, fallbackName) {
+            const blob = await resp.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fallbackName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        async function exportHtmlAsPdfClient(innerHtml, filename, orientation = 'portrait') {
+            if (typeof window.html2pdf === 'function') {
+                const wrapper = document.createElement('div');
+                wrapper.style.cssText = `background:#ffffff;color:#000000;font-family:"DFKai-SB","標楷體","Noto Serif TC",serif;font-size:14px;line-height:1.65;padding:12px 16px;width:${orientation === 'landscape' ? '1020px' : '710px'};`;
+                wrapper.innerHTML = innerHtml;
+                document.body.appendChild(wrapper);
+                try {
+                    await window.html2pdf().set({
+                        margin: orientation === 'landscape' ? [10, 10, 10, 10] : [14, 14, 14, 14],
+                        filename: filename,
+                        image: { type: 'jpeg', quality: 0.96 },
+                        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+                        jsPDF: { unit: 'mm', format: 'a4', orientation: orientation },
+                        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+                    }).from(wrapper).save();
+                    return true;
+                } finally {
+                    wrapper.remove();
+                }
+            }
+            // 備援：開啟向量列印視窗另存為 PDF
+            const win = window.open('', '_blank');
+            win.document.write(`<!DOCTYPE html><html lang="zh-TW"><head><meta charset="utf-8"><title>${escapeHtml(filename)}</title>
+                <style>@page{size:A4 ${orientation};margin:16mm;}body{font-family:"DFKai-SB","標楷體","Noto Serif TC",serif;color:#000;line-height:1.65;}</style>
+                </head><body>${innerHtml}</body></html>`);
+            win.document.close();
+            win.focus();
+            setTimeout(() => win.print(), 250);
+            return true;
+        }
+
+        async function exportOriginalAsPdf() {
+            const oldTxt = (document.getElementById('rev-old-text')?.value || '').trim();
+            if (!oldTxt) {
+                showToast('請先匯入或貼上「原法律（Word／條文）」！', 'warn');
+                return;
+            }
+            const parsed = splitArticlesJS(oldTxt);
+            const docTitle = (document.getElementById('rev-doc-title')?.value || '').trim() || parsed.title || '原法律';
+            const fname = `${docTitle}_01_原法律.pdf`;
+
+            if (isServerOnline || isLocalFlaskHost()) {
+                try {
+                    const resp = await fetch('/api/word-to-pdf', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ doc_title: docTitle, original_text: oldTxt, source_filename: revState.oldFilename || '' })
+                    });
+                    if (resp.ok) {
+                        await downloadBlobResponse(resp, fname);
+                        showToast('已成功將 Word 原法律轉換並下載為 PDF！');
+                        return;
+                    }
+                } catch (_) {}
+            }
+
+            const lines = oldTxt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const bodyLines = (lines.length > 1 && lines[0].includes(docTitle)) ? lines.slice(1) : lines;
+            const inner = `
+                <h2 style="text-align:center;font-size:20px;margin:0 0 6px 0;color:#000;">${escapeHtml(docTitle)}</h2>
+                <div style="text-align:right;font-size:11px;color:#475569;border-bottom:1px solid #cbd5e1;padding-bottom:6px;margin-bottom:14px;">原法律基準檔（Word 轉 PDF${revState.oldFilename ? '：' + escapeHtml(revState.oldFilename) : ''}）</div>
+                ${bodyLines.map(ln => `<p style="margin:0 0 8px 0;color:#000;">${escapeHtml(ln)}</p>`).join('')}
+            `;
+            showToast('正在產生原法律 PDF 檔案...', 'info');
+            await exportHtmlAsPdfClient(inner, fname, 'portrait');
+            showToast('已成功下載原法律 PDF！');
+        }
+
+        async function exportMarkedRevisionPdf() {
+            if (!revState.result) {
+                showToast('請先產生修正草案並完成比對！', 'warn');
+                return;
+            }
+            const res = revState.result;
+            const fname = `${res.doc_title}_02_依規則修正標記版(含紅線顏色).pdf`;
+
+            if (isServerOnline || isLocalFlaskHost()) {
+                try {
+                    const resp = await fetch('/api/export-marked-pdf', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ doc_title: res.doc_title, rows: res.rows, issues: res.issues })
+                    });
+                    if (resp.ok) {
+                        await downloadBlobResponse(resp, fname);
+                        showToast('已下載「依規則修正標記版 PDF（紅字刪除線＋藍字標示）」！');
+                        return;
+                    }
+                } catch (_) {}
+            }
+
+            showToast('正在產生紅線顏色修正標記版 PDF...', 'info');
+            await exportHtmlAsPdfClient(buildMarkedDocumentInnerHtml(res), fname, 'portrait');
+            showToast('已下載「依規則修正標記版 PDF（紅字刪除線＋藍字標示）」！');
+        }
+
+        async function exportComparisonPdf() {
+            if (!revState.result) {
+                showToast('請先執行比對產生對照表！', 'warn');
+                return;
+            }
+            const res = revState.result;
+            const onlyChanged = document.getElementById('rev-only-changed').checked;
+            const showDiffColors = document.getElementById('rev-export-colors')?.checked ?? true;
+            const fname = `${res.doc_title}_03_修正前後對照表.pdf`;
+
+            if (isServerOnline || isLocalFlaskHost()) {
+                try {
+                    const resp = await fetch('/api/export-comparison-pdf', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ doc_title: res.doc_title, rows: res.rows, only_changed: onlyChanged, show_diff_colors: showDiffColors })
+                    });
+                    if (resp.ok) {
+                        await downloadBlobResponse(resp, fname);
+                        showToast('已下載橫式 A4《修正前後對照表》PDF！');
+                        return;
+                    }
+                } catch (_) {}
+            }
+
+            const renderPdfSide = (segs, fallback) => {
+                if (!showDiffColors || !segs || !segs.length) return escapeHtml(fallback).replace(/\n/g, '<br>');
+                return segs.map(seg => {
+                    const t = escapeHtml(seg.text).replace(/\n/g, '<br>');
+                    if (seg.type === 'del') return `<span style="color:#dc2626;text-decoration:line-through;background:#fee2e2;padding:0 1px;">${t}</span>`;
+                    if (seg.type === 'add') return `<span style="color:#0369a1;font-weight:700;background:#e0f2fe;border-bottom:1px solid #0284c7;padding:0 1px;">${t}</span>`;
+                    return t;
+                }).join('');
+            };
+
+            const targetRows = res.rows.filter(r => !onlyChanged || r.status !== 'unchanged');
+            const rowsHtml = (targetRows.length ? targetRows : res.rows).map(r => `
+                <tr>
+                    <td style="text-align:center;font-weight:700;width:10%;background:#f8fafc;border:1px solid #334155;padding:6px;">${escapeHtml(r.label)}</td>
+                    <td style="width:34%;border:1px solid #334155;padding:6px;">${r.new_text ? renderPdfSide(r.new_segs, r.new_text) : '（本條刪除）'}</td>
+                    <td style="width:34%;border:1px solid #334155;padding:6px;">${r.old_text ? renderPdfSide(r.old_segs, r.old_text) : '（本條新增）'}</td>
+                    <td style="width:22%;border:1px solid #334155;padding:6px;">${escapeHtml(r.explanation || '').replace(/\n/g, '<br>')}</td>
+                </tr>
+            `).join('');
+
+            const inner = `
+                <h2 style="text-align:center;font-size:19px;margin:0 0 6px 0;color:#002060;">「${escapeHtml(res.doc_title)}」修正條文對照表</h2>
+                <div style="text-align:right;font-size:11px;color:#334155;margin-bottom:8px;">
+                    ${showDiffColors ? '標示說明：<span style="color:#0369a1;font-weight:700;background:#e0f2fe;">藍字粗體</span> 為修正／新增處；<span style="color:#dc2626;text-decoration:line-through;background:#fee2e2;">紅字刪除線</span> 為刪除處。' : '純黑標楷體行政會議定稿格式'}
+                </div>
+                <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px;line-height:1.5;">
+                    <thead><tr>
+                        <th style="width:10%;background:#002060;color:#fff;border:1px solid #334155;padding:7px;text-align:center;">條次</th>
+                        <th style="width:34%;background:#002060;color:#fff;border:1px solid #334155;padding:7px;text-align:center;">修正條文</th>
+                        <th style="width:34%;background:#002060;color:#fff;border:1px solid #334155;padding:7px;text-align:center;">現行條文</th>
+                        <th style="width:22%;background:#002060;color:#fff;border:1px solid #334155;padding:7px;text-align:center;">說明</th>
+                    </tr></thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+            `;
+            showToast('正在產生修正前後對照表 PDF...', 'info');
+            await exportHtmlAsPdfClient(inner, fname, 'landscape');
+            showToast('已下載橫式 A4《修正前後對照表》PDF！');
+        }
+
+        async function exportFinalConfirmedPdf() {
+            const newTxt = (document.getElementById('rev-new-text')?.value || '').trim();
+            if (!newTxt) {
+                showToast('請先產生或輸入最後確認版條文！', 'warn');
+                return;
+            }
+            const parsed = splitArticlesJS(newTxt);
+            const docTitle = (document.getElementById('rev-doc-title')?.value || '').trim() || (revState.result && revState.result.doc_title) || parsed.title || '法規確認版';
+            const fname = `${docTitle}_04_最後法律確認版(定稿).pdf`;
+
+            if (isServerOnline || isLocalFlaskHost()) {
+                try {
+                    const resp = await fetch('/api/export-final-pdf', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ doc_title: docTitle, final_text: newTxt })
+                    });
+                    if (resp.ok) {
+                        await downloadBlobResponse(resp, fname);
+                        showToast('已下載純黑無痕《最後法律確認版》PDF（符合 C3 定稿規範）！');
+                        return;
+                    }
+                } catch (_) {}
+            }
+
+            const lines = newTxt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const bodyLines = (lines.length > 1 && lines[0].includes(docTitle)) ? lines.slice(1) : lines;
+            const inner = `
+                <h2 style="text-align:center;font-size:20px;margin:0 0 6px 0;color:#000;">${escapeHtml(docTitle)}</h2>
+                <div style="text-align:right;font-size:11px;color:#475569;border-bottom:1px solid #cbd5e1;padding-bottom:6px;margin-bottom:14px;">最後法律確認版（純黑標楷體定稿・無顏色無刪除線・符合 C3 潔淨規範）</div>
+                ${bodyLines.map(ln => `<p style="margin:0 0 8px 0;color:#000;">${escapeHtml(ln)}</p>`).join('')}
+            `;
+            showToast('正在產生最後法律確認版 PDF...', 'info');
+            await exportHtmlAsPdfClient(inner, fname, 'portrait');
+            showToast('已下載純黑無痕《最後法律確認版》PDF！');
+        }
+
         async function exportRevisionWord() {
             const res = revState.result;
             if (!res) return;
             const onlyChanged = document.getElementById('rev-only-changed').checked;
+            const showDiffColors = document.getElementById('rev-export-colors')?.checked ?? true;
 
             // 本機 Flask 存在時，下載 python-docx 產製之真 .docx 公文橫式對照表
-            if (isLocalFlaskHost()) {
+            if (isServerOnline || isLocalFlaskHost()) {
                 try {
                     const resp = await fetch('/api/export-revision-docx', {
                         method: 'POST',
@@ -4563,20 +4952,13 @@
                         body: JSON.stringify({
                             doc_title: res.doc_title,
                             rows: res.rows,
-                            only_changed: onlyChanged
+                            only_changed: onlyChanged,
+                            show_diff_colors: showDiffColors
                         })
                     });
                     if (resp.ok) {
-                        const blob = await resp.blob();
-                        const url = URL.createObjectURL(blob);
-                        const a = document.createElement('a');
-                        a.href = url;
-                        a.download = `${res.doc_title}_修正條文對照表_定稿.docx`;
-                        document.body.appendChild(a);
-                        a.click();
-                        a.remove();
-                        URL.revokeObjectURL(url);
-                        showToast('已成功匯出標準行政會議 Word 修正條文對照表 (.docx)！');
+                        await downloadBlobResponse(resp, `${res.doc_title}_03_修正前後對照表.docx`);
+                        showToast('已成功匯出標準行政會議 Word 修正前後對照表 (.docx)！');
                         return;
                     }
                 } catch (e) {
@@ -4584,13 +4966,22 @@
                 }
             }
 
-            // 離線靜態模式：產生 Word 原生相容橫式 A4 公文表格 (.doc)
+            // 離線靜態模式：產生 Word 原生相容橫式 A4 公文表格 (.doc)，支援顏色與刪除線標記
+            const renderWordSide = (segs, fallback) => {
+                if (!showDiffColors || !segs || !segs.length) return escapeHtml(fallback).replace(/\n/g, '<br>');
+                return segs.map(seg => {
+                    const t = escapeHtml(seg.text).replace(/\n/g, '<br>');
+                    if (seg.type === 'del') return `<span style="color:#dc2626;text-decoration:line-through;">${t}</span>`;
+                    if (seg.type === 'add') return `<span style="color:#0369a1;font-weight:bold;text-decoration:underline;">${t}</span>`;
+                    return t;
+                }).join('');
+            };
             const targetRows = res.rows.filter(r => !onlyChanged || r.status !== 'unchanged');
             const rowsHtml = (targetRows.length ? targetRows : res.rows).map(r => `
                 <tr>
                     <td style="text-align:center;font-weight:bold;width:10%;">${escapeHtml(r.label)}</td>
-                    <td style="width:35%;">${escapeHtml(r.new_text || '（本條刪除）').replace(/\n/g, '<br>')}</td>
-                    <td style="width:35%;">${escapeHtml(r.old_text || '（本條新增）').replace(/\n/g, '<br>')}</td>
+                    <td style="width:35%;">${r.new_text ? renderWordSide(r.new_segs, r.new_text) : '（本條刪除）'}</td>
+                    <td style="width:35%;">${r.old_text ? renderWordSide(r.old_segs, r.old_text) : '（本條新增）'}</td>
                     <td style="width:20%;">${escapeHtml(r.explanation || '').replace(/\n/g, '<br>')}</td>
                 </tr>
             `).join('');
@@ -4606,7 +4997,7 @@
                 th { background: #002060; color: #fff; text-align: center; }
             </style></head><body>
                 <h2>「${escapeHtml(res.doc_title)}」修正條文對照表</h2>
-                <div class="sub">輔英科技大學 AI 法規檢核系統自動產出（符合 115 學年度行政會議定稿格式）</div>
+                <div class="sub">${showDiffColors ? '含紅字刪除線／藍字底線標示差異版' : '輔英科技大學 AI 法規檢核系統自動產出（符合 115 學年度行政會議定稿格式）'}</div>
                 <table><thead><tr><th>條次</th><th>修正條文</th><th>現行條文</th><th>說明</th></tr></thead><tbody>${rowsHtml}</tbody></table>
             </body></html>`;
 
@@ -4614,12 +5005,12 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `${res.doc_title}_修正條文對照表_定稿.doc`;
+            a.download = `${res.doc_title}_03_修正前後對照表.doc`;
             document.body.appendChild(a);
             a.click();
             a.remove();
             URL.revokeObjectURL(url);
-            showToast('已匯出標準橫式 Word 修正條文對照表！');
+            showToast('已匯出標準橫式 Word 修正前後對照表！');
         }
 
         function printRevisionTable() {
